@@ -9,7 +9,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: website-preview-${{ github.event.pull_request.number }}
+  group: website-preview-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const pr = context.payload.pull_request;
-            const marker = '<!-- code4future-website-preview -->';
+            const marker = `<!-- code4future-website-preview:${pr.head.sha} -->`;
             const url = `https://raw.githack.com/${pr.head.repo.full_name}/${pr.head.sha}/website/index.html`;
             const body = `${marker}\n[Website-Vorschau öffnen](${url}) · Stand \`${pr.head.sha.slice(0, 7)}\``;
             const params = { owner, repo, issue_number: pr.number };
@@ -31,6 +31,4 @@ jobs:
             );
             if (!previous) {
               await github.rest.issues.createComment({ ...params, body });
-            } else if (previous.body !== body) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
             }
