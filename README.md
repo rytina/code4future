@@ -48,3 +48,5 @@ Im neuen Bereich [**Behaviour Packs**](behaviour-packs/) dokumentieren wir, wie 
 Im Mittelpunkt steht die Förderung von **Programmier-, Medien- und Zukunftskompetenzen** durch spielerisches Lernen mit EduBlocks.org, MakeCode, Python und Hardware-Experimenten. Dabei werden Themen wie **Chancengleichheit, digitale Teilhabe und interkulturelles Lernen** praktisch erlebbar gemacht.
 
 Ziel ist es, einen Lehrplan zur Verfügung zu stellen, der sowohl motiviert als auch umfassend auf die digitale Zukunft vorbereitet – mit *Minecraft* als Brücke zwischen spielerischer Motivation und nachhaltigem Lernen.
+
+[Datenschutzhinweise zur Website](https://code4future-stuttgart.de/datenschutz.html)
