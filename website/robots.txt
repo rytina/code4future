@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://code4future-stuttgart.de/sitemap.xml
