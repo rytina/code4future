@@ -80,7 +80,7 @@ nav a:hover,.quiet:hover{text-decoration:underline}
 .join{border-top:3px solid #3b8c5c}
 .join .button{margin-top:1rem}
 .fineprint{font-size:.86rem}
-.impressum{margin-top:2.4rem;padding:0;scroll-margin-top:1rem}
+.impressum{margin-top:3.5rem;padding:0;scroll-margin-top:1rem}
 .impressum summary{padding:clamp(1rem,3vw,1.35rem);font-weight:700;cursor:pointer;list-style-position:inside}
 .impressum[open] summary{border-bottom:1px solid var(--line)}
 .impressum-content{padding:clamp(1.15rem,3vw,2rem)}
