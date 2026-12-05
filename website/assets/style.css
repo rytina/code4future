@@ -103,3 +103,9 @@ footer div{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
 @media(min-width:641px) and (max-width:1049px){h1{font-size:clamp(1.7rem,4.35vw,2.85rem)}.hero-copy{padding:clamp(1.15rem,3.3vw,2.25rem)}}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(1.2rem,5.75vw,2.2rem)}.actions .button{max-width:100%;font-size:.8rem;padding-inline:.7rem}.badge{max-width:100%;letter-spacing:.025em}}
 @media(max-width:350px){.art-caption{font-size:.69rem}h2{font-size:1.16rem}}
+
+/* Datenschutzhinweise: lesbare Abschnitte im bestehenden Kartenlayout. */
+.privacy-notice h1{font-size:clamp(1.45rem,5vw,2.4rem);margin-bottom:1rem}
+.privacy-notice h2{font-size:clamp(1.1rem,3vw,1.5rem);margin:1.55rem 0 .45rem;text-wrap:pretty}
+.privacy-notice p+p,.privacy-notice address+p{margin-top:.65rem}
+.privacy-notice p,.privacy-notice address{max-width:76ch}
