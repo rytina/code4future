@@ -8,6 +8,12 @@ Statische Website ohne Build, ohne JavaScript und ohne externe Schriftanfragen. 
 - `assets/*.svg`: zwei von ChatGPT erstellte SVG-Grafiken (Redstone-Raster und Block)
 - `assets/silkscreen-*`: lokal eingebundene Schrift und Lizenz
 
+## Veröffentlichung
+
+Der Workflow [deploy-pages.yml](../.github/workflows/deploy-pages.yml) veröffentlicht die Dateien aus diesem Verzeichnis am Root der GitHub-Pages-Domain. Die bisherige Repository-Seite wird zusätzlich unter `/gh/` veröffentlicht und weiterhin mit Jekyll gebaut.
+
+GitHub Pages muss im Repository unter **Settings → Pages → Build and deployment** auf **GitHub Actions** eingestellt sein.
+
 ## Website-Vorschau für Pull Requests
 
 Der Workflow [website-preview.yml](../.github/workflows/website-preview.yml) erstellt für Pull Requests mit Änderungen unter `website/` einen Kommentar mit einem Link zur gerenderten Vorschau.

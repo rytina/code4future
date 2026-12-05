@@ -6,6 +6,10 @@
 
 Das Projekt möchte allen jungen Menschen – unabhängig von ihrer sozialen Herkunft – den Zugang zur Informatik erleichtern. Statt sie mit abstrakter Theorie zu überfordern, nutzt code4future spielerische Zugänge, sprechende Metaphern und vertraute Lernumgebungen wie Minecraft, um das Programmieren verständlich und motivierend zu gestalten. Ziel ist es, Kinder zu befähigen, digitale Kompetenzen selbstbewusst zu entwickeln und aktiv an der digitalen Gesellschaft teilzunehmen – als kreative Gestalter*innen ihrer Zukunft.
 
+## Hinweis zu KI-generierten Beiträgen
+
+Teile dieses Repositorys, insbesondere Texte und Quellcode, können mit Unterstützung von KI-Werkzeugen erstellt oder überarbeitet worden sein. KI-generierte Beiträge werden wie andere Änderungen fachlich, technisch und rechtlich geprüft; sie dürfen nicht ungeprüft für Lernangebote, produktive Systeme oder Sicherheitsfunktionen übernommen werden. Weitere Vorgaben für KI-Agenten stehen in [AGENTS.md](AGENTS.md).
+
 ## Inspiriert von
 
 - [Code for Future](https://codeforfuture.eu)
