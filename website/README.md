@@ -14,6 +14,15 @@ Der Workflow [deploy-pages.yml](../.github/workflows/deploy-pages.yml) veröffen
 
 GitHub Pages muss im Repository unter **Settings → Pages → Build and deployment** auf **GitHub Actions** eingestellt sein.
 
+### Jekyll-Konfiguration für `/gh/`
+
+Die [_config.yml](../_config.yml) im Repository-Root konfiguriert ausschließlich den unter `/gh/` veröffentlichten Jekyll-Teil:
+
+- `url` ist die öffentliche Domain.
+- `baseurl` ist der Unterpfad `/gh`.
+
+Jekyll verwendet diese Werte, damit Stylesheets, Bilder, SVG-Dateien und interne Links auf `/gh/...` statt auf den Domain-Root zeigen. Der Wert `baseurl` muss mit dem Zielverzeichnis des Deploy-Workflows übereinstimmen.
+
 ## Website-Vorschau für Pull Requests
 
 Der Workflow [website-preview.yml](../.github/workflows/website-preview.yml) erstellt für Pull Requests mit Änderungen unter `website/` einen Kommentar mit einem Link zur gerenderten Vorschau.
