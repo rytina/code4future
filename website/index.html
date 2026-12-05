@@ -47,8 +47,37 @@
     <section class="partner panel" id="projekt" aria-labelledby="partner"><p class="eyebrow amber">// Über das Projekt</p><h2 id="partner">Gemeinsam für digitale Teilhabe</h2><p><strong>code4future Stuttgart</strong> ist eine ehrenamtliche Bildungsinitiative in Stuttgart.</p><p class="muted">Kinder und Jugendliche sollen programmieren und eigene Ideen ausprobieren können, unabhängig davon, was sich ihre Eltern leisten können.</p><div class="partner-meta"><span>Standort: Stuttgart</span><a href="https://code4future-stuttgart.de">code4future-stuttgart.de</a></div></section>
     <section class="join panel" id="mitmachen" aria-labelledby="mit-mach"><p class="eyebrow mint">// Mitmachen</p><h2 id="mit-mach">Lust aufs Tüfteln?</h2><p>Du bist zwischen 10 und 16 und hast Lust, Programmieren auszuprobieren? Schreib uns, wenn du oder deine Eltern wissen möchten, wann du vorbeikommen kannst.</p><a class="button green" href="mailto:admin@code4future-stuttgart.de?subject=code4future%20%E2%80%93%20Mitmachen">Teilnahme anfragen</a><p class="fineprint">Kostenlos. Keine Vorkenntnisse nötig.</p></section>
   </div>
+  <details class="impressum panel" id="impressum">
+    <summary>Impressum</summary>
+    <div class="impressum-content">
+      <p class="eyebrow amber">// Rechtliches</p>
+      <h2 id="impressum-titel">Impressum</h2>
+      <h3>Angaben gemäß § 5 DDG</h3>
+      <address>
+        code4future Stuttgart<br>
+        Andreas Rytina<br>
+        Tunnelstraße 2<br>
+        70469 Stuttgart
+      </address>
+      <h3>Kontakt</h3>
+      <p>E-Mail: <a href="mailto:admin@code4future-stuttgart.de">admin@code4future-stuttgart.de</a></p>
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p>Andreas Rytina, Anschrift wie oben</p>
+      <h3>Haftung für Inhalte</h3>
+      <p class="muted">Als Diensteanbieter sind wir nach den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Bei Bekanntwerden von Rechtsverletzungen entfernen wir entsprechende Inhalte umgehend.</p>
+      <h3>Haftung für Links</h3>
+      <p class="muted">Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte übernehmen wir keine Gewähr. Verantwortlich ist stets der jeweilige Anbieter oder Betreiber der Seiten.</p>
+      <h3>Urheberrecht</h3>
+      <p class="muted">Die durch uns erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Minecraft ist eine Marke von Mojang AB bzw. Microsoft. code4future Stuttgart ist nicht mit Mojang oder Microsoft verbunden.</p>
+    </div>
+  </details>
 </main>
-<footer><span>code4future · Stuttgart</span><div><a href="https://code4future-stuttgart.de/Programmierangebote%20fuer%20Kinder%20und%20Jugendliche.html">Weitere Programmierangebote in Stuttgart</a></div></footer>
+<footer><div><span>code4future · Stuttgart</span><a class="impressum-button" href="#impressum">Impressum</a></div><a href="https://code4future-stuttgart.de/Programmierangebote%20fuer%20Kinder%20und%20Jugendliche.html">Weitere Programmierangebote in Stuttgart</a></footer>
 </div>
+<script>
+document.querySelector('.impressum-button').addEventListener('click', function () {
+  document.getElementById('impressum').open = true;
+});
+</script>
 </body>
 </html>
