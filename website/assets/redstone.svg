@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390" shape-rendering="crispEdges">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#262832"/></pattern>
+<radialGradient id="light"><stop stop-color="#f7383c" stop-opacity=".27"/><stop offset="1" stop-color="#f7383c" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="#13151b" d="M0 0h480v390H0z"/><path fill="url(#grid)" d="M0 0h480v390H0z"/>
+<g fill="none" stroke-width="8" stroke="#5d1d25"><path d="M0 242h75v-53h80m150-68h88V69h87M312 273h79v57h89M60 390v-68h123M15 81h107v45h77M360 0v55h-74"/></g>
+<g fill="none" stroke-width="3" stroke="#e23b44"><path d="M0 242h75v-53h80m150-68h88V69h87M312 273h79v57h89M60 390v-68h123"/></g>
+<g fill="none" stroke="#5a626e" stroke-width="2"><path d="M16 32h20m-10-10v20m405 288h20m-10-10v20M417 28h20m-10-10v20M17 358h20m-10-10v20"/></g>
+<g fill="#592e20"><path d="M61 176h28v26H61z"/><path d="M378 56h30v26h-30z"/><path d="M45 310h30v25H45z"/></g>
+<g fill="#efb746"><path d="M67 182h16v14H67z"/><path d="M384 62h18v14h-18z"/><path d="M51 316h18v13H51z"/></g>
+<ellipse cx="249" cy="196" rx="204" ry="176" fill="url(#light)"/>
+<path fill="#0c0d12" d="M145 274l98-42 107 45-104 48z"/>
+<path fill="#555963" d="M144 145l100-48 103 47-105 52z"/><path fill="#31343e" d="M144 145l98 51v115l-98-55z"/><path fill="#20232d" d="M242 196l105-52v114l-105 53z"/>
+<path fill="#777b83" d="M158 145l86-41 88 41-90 44z"/>
+<path fill="#7f222b" d="M178 140l42-20 23 11-42 20zm51-24 17-8 43 20-16 8zm-20 40 43-21 23 11-43 22zm35 16 42-21 20 9-43 22z"/>
+<path fill="#fb4c54" d="M178 140l42-20 11 5-42 21zm52-24 16-8 16 7-16 8zm-21 40 25-12 12 6-25 12zm35 16 42-21 10 5-42 22z"/>
+<path fill="#a52b32" d="M157 175l25 13v13l-25-13zm41 57 23 12v13l-23-12zm-38 9 23 12v12l-23-12z"/>
+<path fill="#f4474c" d="M176 198l22 12v13l-22-12zm24-1 22 12v13l-22-12z"/>
+<path fill="#58252f" d="M257 214l24-12v11l-24 13zm30-40 24-12v12l-24 13zm25 48 22-11v13l-22 11zm-42 48 25-13v13l-25 13z"/>
+<path fill="#d73641" d="M287 210l25-13v13l-25 13zm23-21 24-12v12l-24 13z"/>
+<path fill="#434653" d="M151 220l36 19v4l-36-19zm62 49 18 10v5l-18-10zm42-23 45-23v5l-45 23z"/>
+<path fill="#f87474" d="M171 154l5-3 5 2-5 3zm88-38 5-2 5 2-5 3zm-1 59 5-3 5 2-5 3z"/>
+<g fill="#e84550"><path d="M119 125h6v6h-6z"/><path d="M365 194h7v7h-7z"/><path d="M113 270h7v7h-7z"/><path d="M341 302h9v9h-9z"/></g>
+</svg>
