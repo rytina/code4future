@@ -14,5 +14,5 @@ ZIP entpacken und `index.html` öffnen. Die Lernkarten funktionieren auch ohne S
 ## Aufbau
 - `index.html`: Texte, Mitmachen-Link und sechs aufklappbare Lernmodule
 - `assets/style.css`: Farben, Kachelraster, Typografie und Bildschirmgrößen
-- `assets/*.svg`: zwei selbst gezeichnete Grafiken
+- `assets/*.svg`: zwei von ChatGPT erstellte SVG-Grafiken (Redstone-Raster und Block)
 - `assets/silkscreen-*`: lokal eingebundene Schrift und Lizenz
