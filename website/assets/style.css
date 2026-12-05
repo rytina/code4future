@@ -16,11 +16,11 @@ em{font-style:normal;color:var(--green)}h1 strong{color:var(--red)}h1 .amp{font-
 .panel{background:var(--panel);border:1px solid #252833;box-shadow:inset 2px 2px 0 #343744,inset -2px -2px 0 #101116,5px 5px 0 #090a0d}
 .skip{position:absolute;z-index:10;top:.5rem;left:.5rem;padding:.8rem;background:#fff;color:#111;transform:translateY(-200%)}
 .skip:focus{transform:none;color:#111}
-.top{margin-top:1.45rem;min-height:5rem;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.top{background:linear-gradient(180deg,#1d2430,#12161e);margin-top:1.45rem;min-height:5rem;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--white);text-decoration:none;line-height:1.14;white-space:nowrap}
-.brand img{flex:none;filter:drop-shadow(0 0 .4rem #ff3b4550)}
+.brand img{flex:none;object-fit:contain;filter:drop-shadow(0 2px 2px #090a0d)}
 .brand b{font:700 clamp(1.06rem,3vw,1.35rem)/1.1 var(--pixel);letter-spacing:-.065em}
-.brand b span{color:var(--red)}
+.brand b span{color:var(--green)}
 .brand small{display:block;color:var(--dim);font: .84rem/1.3 var(--mono);margin-top:.22rem}
 nav{display:flex;gap:clamp(.65rem,2vw,1.6rem);justify-content:center;flex-wrap:wrap}
 nav a,.quiet{font-weight:650;font-size:.92rem;text-decoration:none}
