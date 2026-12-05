@@ -1,0 +1,36 @@
+name: Website-Vorschau
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'website/**'
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: website-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const marker = '<!-- code4future-website-preview -->';
+            const url = `https://raw.githack.com/${pr.head.repo.full_name}/${pr.head.sha}/website/index.html`;
+            const body = `${marker}\n[Website-Vorschau öffnen](${url}) · Stand \`${pr.head.sha.slice(0, 7)}\``;
+            const params = { owner, repo, issue_number: pr.number };
+            const comments = await github.paginate(github.rest.issues.listComments, params);
+            const previous = comments.find(c =>
+              c.user.login === 'github-actions[bot]' && c.body?.startsWith(marker)
+            );
+            if (!previous) {
+              await github.rest.issues.createComment({ ...params, body });
+            } else if (previous.body !== body) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            }
