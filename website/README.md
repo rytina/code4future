@@ -29,7 +29,7 @@ Das [_includes/head-custom.html](../_includes/head-custom.html)-Include übernim
 
 Der Workflow [website-preview.yml](../.github/workflows/website-preview.yml) baut für Pull Requests die Website und den Jekyll-Bereich zusammen wie beim Produktions-Deploy: `website/` liegt am Root, der Jekyll-Build unter `/gh/`. Änderungen an Website-Dateien, Markdown-Seiten und den Jekyll-Includes, der Konfiguration sowie den lokalen Inhalten starten den Build.
 
-Das fertige Artefakt wird als Cloudflare-Pages-Preview für den Pull Request veröffentlicht. Der Workflow aktualisiert einen Kommentar mit Links zur Startseite und zum Beispielartikel unter `/gh/`. Vorschauen sind öffentlich, sofern der Pages-Zugriff nicht in Cloudflare eingeschränkt wird.
+Das fertige Artefakt wird als Cloudflare-Pages-Preview für den Pull Request veröffentlicht. Nach jedem neuen Commit aktualisiert der Workflow einen Kommentar mit den vollständigen URLs zur Startseite und zum Beispielartikel unter `/gh/`. Vorschauen sind öffentlich, sofern der Pages-Zugriff nicht in Cloudflare eingeschränkt wird.
 
 Für die Einrichtung einmalig ein Cloudflare-Pages-Projekt für Direct Upload anlegen und im GitHub-Repository konfigurieren:
 
