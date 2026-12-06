@@ -27,8 +27,14 @@ Das [_includes/head-custom.html](../_includes/head-custom.html)-Include übernim
 
 ## Website-Vorschau für Pull Requests
 
-Der Workflow [website-preview.yml](../.github/workflows/website-preview.yml) erstellt für Pull Requests mit Änderungen unter `website/` einen Kommentar mit einem Link zur gerenderten Vorschau.
+Der Workflow [website-preview.yml](../.github/workflows/website-preview.yml) baut für Pull Requests die Website und den Jekyll-Bereich zusammen wie beim Produktions-Deploy: `website/` liegt am Root, der Jekyll-Build unter `/gh/`. Änderungen an Website-Dateien, Markdown-Seiten und den Jekyll-Includes, der Konfiguration sowie den lokalen Inhalten starten den Build.
 
-Der Workflow startet beim Öffnen, Wiederöffnen und Aktualisieren eines Pull Requests. Die Vorschau verweist auf den jeweiligen Commit des PR-Branches unter RawGitHack und zeigt damit die Website direkt aus diesem Stand an.
+Das fertige Artefakt wird als Cloudflare-Pages-Preview für den Pull Request veröffentlicht. Der Workflow aktualisiert einen Kommentar mit Links zur Startseite und zum Beispielartikel unter `/gh/`. Vorschauen sind öffentlich, sofern der Pages-Zugriff nicht in Cloudflare eingeschränkt wird.
 
-Bei Pull Requests aus Forks wird kein Kommentar erstellt, weil das vom Workflow bereitgestellte `GITHUB_TOKEN` dort nur lesenden Zugriff hat. Bei jedem neuen Commit ergänzt der Workflow einen neuen Kommentar; ältere Links bleiben auf den jeweils verlinkten Commit festgelegt.
+Für die Einrichtung einmalig ein Cloudflare-Pages-Projekt für Direct Upload anlegen und im GitHub-Repository konfigurieren:
+
+- Repository-Secret `CLOUDFLARE_ACCOUNT_ID` mit der Cloudflare-Account-ID
+- Repository-Secret `CLOUDFLARE_API_TOKEN` mit einem Token, das nur **Account → Cloudflare Pages → Edit** benötigt
+- Repository-Variable `CLOUDFLARE_PAGES_PROJECT` mit dem Projektnamen
+
+Pull Requests aus Forks werden nicht nach Cloudflare deployt, damit keine Secrets an externe Beiträge weitergegeben werden.
