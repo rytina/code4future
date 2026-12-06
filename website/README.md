@@ -23,6 +23,8 @@ Die [_config.yml](../_config.yml) im Repository-Root konfiguriert ausschließlic
 
 Jekyll verwendet diese Werte, damit Stylesheets, Bilder, SVG-Dateien und interne Links auf `/gh/...` statt auf den Domain-Root zeigen. Der Wert `baseurl` muss mit dem Zielverzeichnis des Deploy-Workflows übereinstimmen.
 
+Das [_includes/head-custom.html](../_includes/head-custom.html)-Include übernimmt für `/gh/` das dunkle Kachelraster der Startseite. Das Raster wird aus `website/assets/board.svg` geladen, das der Workflow am Domain-Root bereitstellt.
+
 ## Website-Vorschau für Pull Requests
 
 Der Workflow [website-preview.yml](../.github/workflows/website-preview.yml) erstellt für Pull Requests mit Änderungen unter `website/` einen Kommentar mit einem Link zur gerenderten Vorschau.
