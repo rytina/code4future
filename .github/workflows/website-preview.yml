@@ -1,7 +1,7 @@
 name: Website- und Jekyll-Vorschau
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
     paths:
       - 'website/**'
@@ -59,7 +59,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  deploy:
+  preview:
     needs: build
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
