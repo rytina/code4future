@@ -67,6 +67,7 @@ jobs:
       contents: read
       deployments: write
       issues: write
+      pull-requests: write
     steps:
       - name: Vorschau-Artefakt herunterladen
         uses: actions/download-artifact@v4
