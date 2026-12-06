@@ -117,11 +117,13 @@ jobs:
               throw new Error('Cloudflare did not return a Pages preview URL.');
             }
             const articleUrl = `${previewUrl}/gh/Programmierangebote%20fuer%20Kinder%20und%20Jugendliche.html`;
-            const body = `${marker}
-Vorschau: [${previewUrl}](${previewUrl})
-Jekyll-Seite: [${articleUrl}](${articleUrl})
-
-Stand: \`${pr.head.sha.slice(0, 7)}\``;
+            const body = [
+              marker,
+              `Vorschau: [${previewUrl}](${previewUrl})`,
+              `Jekyll-Seite: [${articleUrl}](${articleUrl})`,
+              '',
+              `Stand: \`${pr.head.sha.slice(0, 7)}\``
+            ].join('\n');
             const params = { owner, repo, issue_number: pr.number };
             const comments = await github.paginate(github.rest.issues.listComments, params);
             const previous = comments.find(c =>
