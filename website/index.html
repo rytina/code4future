@@ -17,12 +17,24 @@
   <a class="brand" href="#start" aria-label="code4future, Start"><img src="./assets/wuerfel.png" width="48" height="48" alt=""><span><b>code<span>4</span>future</b><small>Stuttgart</small></span></a>
   <nav aria-label="Hauptnavigation"><a href="#lernwelten">Lernwelten</a><a href="#projekt">Das Projekt</a><a href="https://github.com/rytina/code4future">GitHub</a></nav>
   <a class="button red" href="#mitmachen">Kostenlos mitmachen</a>
+  <details class="language">
+    <summary aria-label="Sprache auswählen"><span aria-hidden="true">🌐</span> <span class="language-current">DE</span></summary>
+    <div class="language-menu">
+      <a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="./?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+      <a href="./?lang=en" lang="en" hreflang="en">English</a>
+      <a href="./?lang=fr" lang="fr" hreflang="fr">Français</a>
+      <a href="./?lang=pt" lang="pt" hreflang="pt">Português</a>
+      <a href="./?lang=es" lang="es" hreflang="es">Español</a>
+      <a href="./?lang=tr" lang="tr" hreflang="tr">Türkçe</a>
+    </div>
+  </details>
 </header>
 <main id="inhalt">
   <section class="hero panel" id="start" aria-labelledby="titel">
     <div class="hero-copy">
       <p class="badge"><span></span> Offene Programmierwerkstatt · 10–16 Jahre</p>
-      <h1 id="titel">Programmieren<br>lernen mit<br><span class="title-accent"><em>Minecraft</em> <span class="amp">&amp;</span> <strong>Code</strong></span></h1>
+      <h1 id="titel"><span class="title-lead">Programmieren<br>lernen mit</span><br><span class="title-accent"><em>Minecraft</em> <span class="amp">&amp;</span> <strong>Code</strong></span></h1>
       <p class="intro">Steuere deinen eigenen Bau-Agenten in Minecraft Education, tüftle an Redstone-Schaltungen und schreibe deine ersten Programme in JavaScript oder Python. Kostenlos in Stuttgart. Du brauchst keine Vorkenntnisse.</p>
       <div class="actions"><a class="button green" href="#lernwelten">Lernwelten entdecken</a><a class="quiet" href="#mitmachen">So machst du mit</a></div>
     </div>
@@ -80,5 +92,6 @@ document.querySelector('.impressum-button').addEventListener('click', function (
   document.getElementById('impressum').open = true;
 });
 </script>
+<script src="./assets/languages.js"></script>
 </body>
 </html>
