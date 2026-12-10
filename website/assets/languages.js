@@ -1,0 +1,283 @@
+const translations = {
+  ar: {
+    title: 'code4future Stuttgart | تعلّم البرمجة باستخدام Minecraft',
+    description: 'code4future هي ورشة البرمجة المجانية للأطفال واليافعين في شتوتغارت، باستخدام Minecraft وRedstone وPython.',
+    brand: 'code4future، البداية',
+    navigation: 'التنقّل الرئيسي',
+    language: 'اختر اللغة',
+    email: 'البريد الإلكتروني:',
+    text: [
+      'إلى المحتوى', 'عوالم التعلّم', 'المشروع', 'شارك مجانًا',
+      'ورشة برمجة مفتوحة · من 10 إلى 16 عامًا', 'تعلّم البرمجة مع',
+      'تحكّم في وكيل البناء الخاص بك في Minecraft Education، وجرّب دوائر Redstone، واكتب برامجك الأولى بلغة JavaScript أو Python. مجانًا في شتوتغارت. لا تحتاج إلى خبرة سابقة.',
+      'اكتشف عوالم التعلّم', 'كيف تشارك', '// المبدأ التربوي', 'فكّر قبل أن تجيب. افهم قبل أن تنسخ.',
+      'لا نطلب منكم النسخ بلا تفكير. تحلّون الألغاز، وتجرّبون أفكاركم معًا، وتفهمون كيف تعمل الحلقات والشروط والمتغيّرات.',
+      'مجاني ومفتوح', 'الفئة العمرية', '// طريقنا في التعلّم', 'عوالم التعلّم والمهام', 'من أولى كتل البرمجة إلى مشروعك الخاص.',
+      'الخطوات الأولى', 'MakeCode & Minecraft', 'اجمع الأوامر من الكتل. اجعل وكيل البناء يمشي ويدور ويبني أساسًا.',
+      'ألغاز', 'الحلقات والشروط', 'حلّ ألغاز Minecraft واكتب أوامرك الأولى بلغة JavaScript أو Python. كيف تجعل وكيلك يبني عشرة كتل من دون كتابة عشرة أوامر؟',
+      'التشغيل والقياس', 'Redstone & micro:bit', 'ابنِ إشارة مرور أو بابًا بدائرة سرّية. ثم جرّب كيف يمكن لمستشعر حقيقي أن يطلق إشارة.',
+      'البيانات والمجتمع', 'اسأل، حلّل، احمِ', 'اسألوا بعضكم بعضًا عمّا تحبون فعله معًا في Minecraft، واعرضوا الإجابات في رسم بياني. ثم انظروا إلى رسائل الدردشة: ماذا يمكن للجميع رؤيته، وما المعلومات الشخصية التي من الأفضل إبقاؤها خاصة؟',
+      'معًا على الإنترنت', 'كيف تعمل خوادم Minecraft', 'اكتشف كيف يتصل عدة أشخاص بعالم Minecraft نفسه، وما الذي يجب أن يفعله الخادم.',
+      'مشروعك الختامي', 'خطّط، ابنِ، اعرض', 'اختر فكرتك الخاصة، وابنها وحدك أو مع فريق، ثم اعرض ما نجح وما الذي غيّرته.',
+      'عرض المنهج الكامل على GitHub', '// عن المشروع', 'معًا من أجل المشاركة الرقمية',
+      'code4future Stuttgart مبادرة تعليمية تطوعية في شتوتغارت.',
+      'ينبغي أن يتمكن الأطفال واليافعون من البرمجة وتجربة أفكارهم، بغضّ النظر عمّا يستطيع أهلهم تحمّل تكلفته.',
+      'الموقع: شتوتغارت', '// المشاركة', 'هل تحبّ التجربة والابتكار؟',
+      'هل عمرك بين 10 و16 عامًا وترغب في تجربة البرمجة؟ اكتب إلينا إذا أردت أنت أو والداك معرفة موعد زيارتك لنا.',
+      'اطلب المشاركة', 'لا حاجة إلى خبرة سابقة.', 'إشعار قانوني', '// معلومات قانونية', 'إشعار قانوني',
+      'البيانات وفقًا للمادة 5 من DDG', 'التواصل', 'المسؤول عن المحتوى وفقًا للمادة 18 الفقرة 2 من MStV',
+      'Andreas Rytina، العنوان كما سبق', 'المسؤولية عن المحتوى',
+      'نحن، بصفتنا مزوّد خدمة، مسؤولون وفقًا للقوانين العامة عن المحتوى الخاص بنا على هذه الصفحات. لكننا غير ملزمين بمراقبة المعلومات التي يرسلها الآخرون أو يخزنونها. إذا علمنا بوجود مخالفة قانونية، فسوف نزيل المحتوى المعني فورًا.',
+      'المسؤولية عن الروابط',
+      'يحتوي موقعنا على روابط إلى مواقع خارجية تابعة لجهات أخرى، ولا نتحكم في محتواها. لا نضمن صحة هذه المحتويات الخارجية. والمسؤول دائمًا هو مزوّد الموقع أو مشغّله.',
+      'حقوق النشر',
+      'المحتوى والأعمال التي أنشأناها في هذه الصفحات محمية بموجب حقوق النشر الألمانية. Minecraft علامة تجارية لشركة Mojang AB أو Microsoft. ولا ترتبط code4future Stuttgart بشركة Mojang أو Microsoft.',
+      'إشعار قانوني', 'سياسة الخصوصية', 'مزيد من عروض البرمجة في شتوتغارت'
+    ]
+  },
+  fr: {
+    title: 'code4future Stuttgart | Apprendre à programmer avec Minecraft',
+    description: 'code4future est l’atelier gratuit de programmation pour les enfants et les jeunes à Stuttgart, avec Minecraft, Redstone et Python.',
+    brand: 'code4future, accueil',
+    navigation: 'Navigation principale',
+    language: 'Choisir la langue',
+    email: 'E-mail:',
+    text: [
+      'Aller au contenu', 'Mondes d’apprentissage', 'Le projet', 'Participer gratuitement',
+      'Atelier de programmation ouvert · 10–16 ans', 'Apprendre à programmer avec',
+      'Contrôle ton propre agent de construction dans Minecraft Education, expérimente les circuits Redstone et écris tes premiers programmes en JavaScript ou en Python. Gratuit à Stuttgart. Aucune expérience préalable nécessaire.',
+      'Découvrir les mondes d’apprentissage', 'Comment participer', '// Notre principe pédagogique', 'Réfléchir avant de répondre. Comprendre avant de copier.',
+      'Ici, on ne recopie pas sans réfléchir. Tu résous des énigmes, tu testes tes idées en équipe et tu comprends comment fonctionnent les boucles, les conditions et les variables.',
+      'Gratuit et ouvert', 'Tranche d’âge', '// Notre parcours d’apprentissage', 'Nos mondes d’apprentissage et nos défis', 'Des premiers blocs de programmation à ton propre projet.',
+      'Premiers pas', 'MakeCode & Minecraft', 'Assemble des commandes à partir de blocs. Fais marcher et tourner ton agent de construction, puis fais-lui bâtir une fondation.',
+      'Énigmes', 'Boucles et conditions', 'Résous des énigmes Minecraft et écris tes premières commandes en JavaScript ou en Python. Comment faire construire dix blocs à ton agent sans écrire dix commandes ?',
+      'Allumer et mesurer', 'Redstone & micro:bit', 'Construis un feu de circulation ou une porte avec un circuit secret. Découvre ensuite comment un vrai capteur peut déclencher un signal.',
+      'Données et communauté', 'Questionner, analyser, protéger', 'Demandez-vous ce que vous aimez le plus faire ensemble dans Minecraft et présentez vos réponses dans un graphique. Regardez ensuite vos messages : que peut voir tout le monde et quelles informations personnelles vaut-il mieux garder privées ?',
+      'En ligne ensemble', 'Comment fonctionnent les serveurs Minecraft', 'Découvre comment plusieurs personnes se connectent au même monde Minecraft et ce qu’un serveur doit faire.',
+      'Ton projet final', 'Planifier, construire, présenter', 'Choisis ta propre idée, construis-la seul ou en équipe, puis montre ce qui a fonctionné et ce que tu as changé.',
+      'Voir le programme complet sur GitHub', '// À propos du projet', 'Ensemble pour la participation numérique',
+      'code4future Stuttgart est une initiative éducative bénévole à Stuttgart.',
+      'Les enfants et les jeunes doivent pouvoir programmer et essayer leurs propres idées, quelles que soient les possibilités financières de leurs parents.',
+      'Lieu : Stuttgart', '// Participer', 'Envie de bricoler et d’expérimenter ?',
+      'Tu as entre 10 et 16 ans et tu aimerais essayer la programmation ? Écris-nous si toi ou tes parents souhaitez savoir quand tu peux venir.',
+      'Demander à participer', 'Aucune expérience préalable nécessaire.', 'Mentions légales', '// Informations légales', 'Mentions légales',
+      'Informations conformément à l’article 5 du DDG', 'Contact', 'Responsable du contenu conformément à l’article 18, paragraphe 2, du MStV',
+      'Andreas Rytina, adresse indiquée ci-dessus', 'Responsabilité concernant le contenu',
+      'En tant que fournisseur de services, nous sommes responsables, conformément aux lois générales, de notre propre contenu sur ces pages. Nous ne sommes toutefois pas tenus de surveiller les informations transmises ou stockées par des tiers. Si nous avons connaissance d’une violation de la loi, nous supprimons immédiatement le contenu concerné.',
+      'Responsabilité concernant les liens',
+      'Notre site contient des liens vers des sites externes de tiers, dont nous ne contrôlons pas le contenu. Nous n’assumons aucune responsabilité pour ces contenus externes. Le responsable est toujours le fournisseur ou l’exploitant concerné.',
+      'Droits d’auteur',
+      'Les contenus et œuvres que nous créons sur ces pages sont protégés par le droit d’auteur allemand. Minecraft est une marque de Mojang AB ou de Microsoft. code4future Stuttgart n’est pas affilié à Mojang ni à Microsoft.',
+      'Mentions légales', 'Politique de confidentialité', 'Autres offres de programmation à Stuttgart'
+    ]
+  },
+  pt: {
+    title: 'code4future Stuttgart | Aprender a programar com Minecraft',
+    description: 'code4future é a oficina gratuita de programação para crianças e jovens em Estugarda, com Minecraft, Redstone e Python.',
+    brand: 'code4future, início',
+    navigation: 'Navegação principal',
+    language: 'Escolher idioma',
+    email: 'E-mail:',
+    text: [
+      'Ir para o conteúdo', 'Mundos de aprendizagem', 'O projeto', 'Participar gratuitamente',
+      'Oficina aberta de programação · 10–16 anos', 'Aprender a programar com',
+      'Controla o teu próprio agente de construção no Minecraft Education, experimenta circuitos de Redstone e escreve os teus primeiros programas em JavaScript ou Python. Gratuito em Estugarda. Não precisas de experiência prévia.',
+      'Descobrir mundos de aprendizagem', 'Como participar', '// O nosso princípio pedagógico', 'Pensar antes de responder. Compreender antes de copiar.',
+      'Aqui não copiamos sem pensar. Resolves desafios, experimentas as tuas ideias em equipa e percebes como funcionam os ciclos, as condições e as variáveis.',
+      'Gratuito e aberto', 'Faixa etária', '// O nosso caminho de aprendizagem', 'Os nossos mundos de aprendizagem e desafios', 'Dos primeiros blocos de programação ao teu próprio projeto.',
+      'Primeiros passos', 'MakeCode & Minecraft', 'Junta comandos a partir de blocos. Faz o teu agente de construção andar, virar e construir uma fundação.',
+      'Desafios', 'Ciclos e condições', 'Resolve desafios de Minecraft e escreve os teus primeiros comandos em JavaScript ou Python. Como podes fazer o teu agente construir dez blocos sem escrever dez comandos?',
+      'Ligar e medir', 'Redstone & micro:bit', 'Constrói um semáforo ou uma porta com um circuito secreto. Depois, experimenta como um sensor verdadeiro pode ativar um sinal.',
+      'Dados e comunidade', 'Perguntar, analisar, proteger', 'Perguntem uns aos outros o que mais gostam de fazer juntos no Minecraft e mostrem as respostas num gráfico. Depois, vejam as vossas mensagens de chat: o que todos podem ver e que informações pessoais é melhor manter privadas?',
+      'Juntos online', 'Como funcionam os servidores de Minecraft', 'Descobre como várias pessoas se ligam ao mesmo mundo de Minecraft e o que um servidor precisa de fazer.',
+      'O teu projeto final', 'Planear, construir, apresentar', 'Escolhe a tua própria ideia, constrói-a sozinho ou em equipa e mostra no final o que funcionou e o que mudaste.',
+      'Ver o currículo completo no GitHub', '// Sobre o projeto', 'Juntos pela participação digital',
+      'code4future Stuttgart é uma iniciativa educativa voluntária em Estugarda.',
+      'As crianças e os jovens devem poder programar e experimentar as suas próprias ideias, independentemente do que os seus pais podem pagar.',
+      'Localização: Estugarda', '// Participar', 'Gostas de experimentar?',
+      'Tens entre 10 e 16 anos e gostarias de experimentar programação? Escreve-nos se tu ou os teus pais quiserem saber quando podes visitar-nos.',
+      'Pedir participação', 'Não é necessária experiência prévia.', 'Aviso legal', '// Informações legais', 'Aviso legal',
+      'Informações de acordo com a Secção 5 do DDG', 'Contacto', 'Responsável pelo conteúdo de acordo com a Secção 18, n.º 2, do MStV',
+      'Andreas Rytina, endereço indicado acima', 'Responsabilidade pelo conteúdo',
+      'Como prestador de serviços, somos responsáveis, de acordo com as leis gerais, pelo nosso próprio conteúdo nestas páginas. No entanto, não somos obrigados a monitorizar informações transmitidas ou armazenadas por terceiros. Se tivermos conhecimento de uma violação legal, removeremos imediatamente o conteúdo correspondente.',
+      'Responsabilidade por ligações',
+      'O nosso site contém ligações para sites externos de terceiros, cujo conteúdo não podemos controlar. Não assumimos responsabilidade por esses conteúdos externos. A responsabilidade cabe sempre ao respetivo fornecedor ou operador.',
+      'Direitos de autor',
+      'Os conteúdos e obras que criamos nestas páginas estão protegidos pela lei alemã de direitos de autor. Minecraft é uma marca da Mojang AB ou da Microsoft. A code4future Stuttgart não é afiliada à Mojang nem à Microsoft.',
+      'Aviso legal', 'Política de privacidade', 'Mais ofertas de programação em Estugarda'
+    ]
+  },
+  es: {
+    title: 'code4future Stuttgart | Aprender a programar con Minecraft',
+    description: 'code4future es el taller gratuito de programación para niños y jóvenes en Stuttgart, con Minecraft, Redstone y Python.',
+    brand: 'code4future, inicio',
+    navigation: 'Navegación principal',
+    language: 'Elegir idioma',
+    email: 'Correo electrónico:',
+    text: [
+      'Ir al contenido', 'Mundos de aprendizaje', 'El proyecto', 'Participar gratis',
+      'Taller abierto de programación · 10–16 años', 'Aprender a programar con',
+      'Controla tu propio agente de construcción en Minecraft Education, experimenta con circuitos de Redstone y escribe tus primeros programas en JavaScript o Python. Gratis en Stuttgart. No necesitas experiencia previa.',
+      'Descubrir mundos de aprendizaje', 'Cómo participar', '// Nuestro principio educativo', 'Pensar antes de responder. Entender antes de copiar.',
+      'Aquí no copiamos sin pensar. Resuelves acertijos, pruebas tus ideas en equipo y entiendes cómo funcionan los bucles, las condiciones y las variables.',
+      'Gratis y abierto', 'Grupo de edad', '// Nuestro camino de aprendizaje', 'Nuestros mundos de aprendizaje y retos', 'Desde los primeros bloques de programación hasta tu propio proyecto.',
+      'Primeros pasos', 'MakeCode & Minecraft', 'Combina comandos a partir de bloques. Haz que tu agente de construcción camine, gire y construya unos cimientos.',
+      'Acertijos', 'Bucles y condiciones', 'Resuelve acertijos de Minecraft y escribe tus primeros comandos en JavaScript o Python. ¿Cómo puedes hacer que tu agente construya diez bloques sin escribir diez comandos?',
+      'Conectar y medir', 'Redstone & micro:bit', 'Construye un semáforo o una puerta con un circuito secreto. Después, prueba cómo un sensor real puede activar una señal.',
+      'Datos y comunidad', 'Preguntar, analizar, proteger', 'Pregúntense qué les gusta más hacer juntos en Minecraft y representen las respuestas en un gráfico. Después, miren sus mensajes del chat: ¿qué puede ver todo el mundo y qué información personal conviene mantener privada?',
+      'Juntos en línea', 'Cómo funcionan los servidores de Minecraft', 'Descubre cómo varias personas se conectan al mismo mundo de Minecraft y qué tiene que hacer un servidor.',
+      'Tu proyecto final', 'Planificar, construir, presentar', 'Elige tu propia idea, constrúyela solo o en equipo y enseña al final qué funcionó y qué cambiaste.',
+      'Ver el programa completo en GitHub', '// Sobre el proyecto', 'Juntos por la participación digital',
+      'code4future Stuttgart es una iniciativa educativa voluntaria en Stuttgart.',
+      'Los niños y jóvenes deberían poder programar y probar sus propias ideas, independientemente de lo que sus padres puedan pagar.',
+      'Ubicación: Stuttgart', '// Participa', '¿Te apetece experimentar?',
+      '¿Tienes entre 10 y 16 años y te gustaría probar la programación? Escríbenos si tú o tus padres queréis saber cuándo puedes venir.',
+      'Solicitar participación', 'No hace falta experiencia previa.', 'Aviso legal', '// Información legal', 'Aviso legal',
+      'Información conforme al artículo 5 de la DDG', 'Contacto', 'Responsable del contenido conforme al artículo 18, apartado 2, de la MStV',
+      'Andreas Rytina, dirección indicada arriba', 'Responsabilidad por los contenidos',
+      'Como proveedor de servicios, somos responsables, conforme a las leyes generales, de nuestros propios contenidos en estas páginas. Sin embargo, no estamos obligados a supervisar la información transmitida o almacenada por terceros. Si tenemos conocimiento de una infracción legal, eliminaremos inmediatamente el contenido correspondiente.',
+      'Responsabilidad por los enlaces',
+      'Nuestro sitio web contiene enlaces a sitios externos de terceros, cuyo contenido no podemos controlar. No asumimos ninguna responsabilidad por esos contenidos externos. El responsable es siempre el proveedor o administrador correspondiente.',
+      'Derechos de autor',
+      'Los contenidos y obras que creamos en estas páginas están protegidos por la legislación alemana sobre derechos de autor. Minecraft es una marca de Mojang AB o Microsoft. code4future Stuttgart no está vinculada a Mojang ni a Microsoft.',
+      'Aviso legal', 'Política de privacidad', 'Más ofertas de programación en Stuttgart'
+    ]
+  },
+  tr: {
+    title: 'code4future Stuttgart | Minecraft ile programlamayı öğren',
+    description: 'code4future, Stuttgart’ta çocuklar ve gençler için Minecraft, Redstone ve Python kullanılan ücretsiz bir programlama atölyesidir.',
+    brand: 'code4future, başlangıç',
+    navigation: 'Ana gezinme',
+    language: 'Dil seçin',
+    email: 'E-posta:',
+    text: [
+      'İçeriğe geç', 'Öğrenme dünyaları', 'Proje', 'Ücretsiz katıl',
+      'Açık programlama atölyesi · 10–16 yaş', 'Programlamayı öğren:',
+      'Minecraft Education’da kendi yapı ajanını yönet, Redstone devrelerini dene ve JavaScript ya da Python ile ilk programlarını yaz. Stuttgart’ta ücretsiz. Önceden deneyim gerekmez.',
+      'Öğrenme dünyalarını keşfet', 'Nasıl katılabilirsin?', '// Eğitim ilkemiz', 'Cevaplamadan önce düşün. Kopyalamadan önce anla.',
+      'Burada düşünmeden kopyalama yapmayız. Bulmacaları çözersin, fikirlerini ekibinle denersin ve döngülerin, koşulların ve değişkenlerin nasıl çalıştığını anlarsın.',
+      'Ücretsiz ve açık', 'Yaş grubu', '// Öğrenme yolumuz', 'Öğrenme dünyalarımız ve görevlerimiz', 'İlk programlama bloklarından kendi projene kadar.',
+      'İlk adımlar', 'MakeCode & Minecraft', 'Bloklardan komutlar oluştur. Yapı ajanının yürümesini, dönmesini ve bir temel kurmasını sağla.',
+      'Bulmacalar', 'Döngüler ve koşullar', 'Minecraft bulmacalarını çöz ve JavaScript ya da Python ile ilk komutlarını yaz. Ajanına, on komut yazmadan on blok inşa ettirmeyi nasıl sağlayabilirsin?',
+      'Çalıştırma ve ölçme', 'Redstone & micro:bit', 'Gizli devreli bir trafik ışığı ya da kapı yap. Sonra gerçek bir sensörün nasıl sinyal başlatabileceğini dene.',
+      'Veriler ve topluluk', 'Sor, analiz et, koru', 'Minecraft’ta birlikte en çok ne yapmayı sevdiğinizi birbirinize sorun ve cevapları bir grafikte gösterin. Sonra sohbet mesajlarınıza bakın: Herkes neyi görebilir ve hangi kişisel bilgileri gizli tutmak daha iyi olur?',
+      'Birlikte çevrim içi', 'Minecraft sunucuları nasıl çalışır?', 'Birden fazla kişinin aynı Minecraft dünyasına nasıl bağlandığını ve bir sunucunun bunun için ne yapması gerektiğini keşfet.',
+      'Bitirme projen', 'Planla, inşa et, sun', 'Kendi fikrini seç, tek başına ya da ekibinle yap ve sonunda neyin işe yaradığını ve neyi değiştirdiğini göster.',
+      'Tam müfredatı GitHub’da görüntüle', '// Proje hakkında', 'Dijital katılım için birlikte',
+      'code4future Stuttgart, Stuttgart’ta gönüllü bir eğitim girişimidir.',
+      'Çocuklar ve gençler, ailelerinin maddi imkânlarından bağımsız olarak programlama yapabilmeli ve kendi fikirlerini deneyebilmelidir.',
+      'Konum: Stuttgart', '// Katıl', 'Bir şeyler denemek ister misin?',
+      '10–16 yaşları arasında mısın ve programlamayı denemek istiyor musun? Sen veya ailen ne zaman gelebileceğini öğrenmek istiyorsanız bize yazın.',
+      'Katılım talep et', 'Önceden deneyim gerekmez.', 'Yasal bildirim', '// Yasal bilgiler', 'Yasal bildirim',
+      'DDG § 5 uyarınca bilgiler', 'İletişim', 'MStV § 18 fıkra 2 uyarınca içerikten sorumlu kişi',
+      'Andreas Rytina, adres yukarıdaki gibidir', 'İçerik sorumluluğu',
+      'Hizmet sağlayıcı olarak, genel yasalara göre bu sayfalardaki kendi içeriklerimizden sorumluyuz. Ancak başkaları tarafından gönderilen veya saklanan bilgileri izlemek zorunda değiliz. Yasal ihlallerden haberdar olursak ilgili içeriği hemen kaldırırız.',
+      'Bağlantılar için sorumluluk',
+      'Sitemizde, içeriklerini kontrol edemediğimiz üçüncü tarafların dış web sitelerine bağlantılar bulunur. Bu dış içerikler için sorumluluk kabul etmeyiz. Sorumluluk her zaman ilgili sağlayıcıya veya site işletmecisine aittir.',
+      'Telif hakkı',
+      'Bu sayfalarda oluşturduğumuz içerikler ve eserler Alman telif hakkı yasasıyla korunur. Minecraft, Mojang AB veya Microsoft’un ticari markasıdır. code4future Stuttgart’ın Mojang veya Microsoft ile bağlantısı yoktur.',
+      'Yasal bildirim', 'Gizlilik politikası', 'Stuttgart’ta diğer programlama fırsatları'
+    ]
+  },
+  en: {
+    title: 'code4future Stuttgart | Learn to code with Minecraft',
+    description: 'code4future is a free coding workshop for children and teenagers in Stuttgart, using Minecraft, Redstone and Python.',
+    brand: 'code4future, home',
+    navigation: 'Main navigation',
+    language: 'Choose language',
+    email: 'Email:',
+    text: [
+      'Skip to content', 'Learning worlds', 'The project', 'Join for free',
+      'Open coding workshop · ages 10–16', 'Learn to code with',
+      'Control your own builder agent in Minecraft Education, tinker with Redstone circuits and write your first programs in JavaScript or Python. Free in Stuttgart. You do not need any experience.',
+      'Explore learning worlds', 'How to join',
+      '// Our approach to learning', 'Think before answering. Understand before copying.',
+      'We do not just copy things down. You solve puzzles, try out your ideas as a team and learn how loops, conditions and variables work.',
+      'Free & open', 'Age group in years', '// Our learning path', 'Our learning worlds & activities',
+      'From your first coding blocks to your own project.',
+      'First steps', 'MakeCode & Minecraft',
+      'Put commands together from blocks. Make your builder agent walk, turn and build a foundation.',
+      'Puzzles', 'Loops and conditions',
+      'Solve Minecraft puzzles and write your first commands in JavaScript or Python. How can you make your agent build ten blocks without writing ten commands?',
+      'Switching & measuring', 'Redstone & micro:bit',
+      'Build a traffic light or a door with a secret switch. Then try out how a real sensor can trigger a signal.',
+      'Data & community', 'Ask, analyse, protect',
+      'Ask each other what you like doing together in Minecraft and show the answers in a chart. Then look at your chat messages: what can everyone see, and which personal information is better kept private?',
+      'Together online', 'How Minecraft servers work',
+      'Discover how several people connect to the same Minecraft world and what a server needs to do.',
+      'Your final project', 'Plan, build, present',
+      'Choose your own idea, build it alone or as a team and show what worked and what you changed.',
+      'See the full curriculum on GitHub',
+      '// About the project', 'Together for digital inclusion',
+      'code4future Stuttgart is a volunteer-run educational initiative in Stuttgart.',
+      'Children and teenagers should be able to learn coding and try out their own ideas, regardless of what their parents can afford.',
+      'Location: Stuttgart', '// Join in', 'Ready to tinker?',
+      'Are you between 10 and 16 and interested in trying out coding? Write to us if you or your parents would like to know when you can come along.',
+      'Ask to join', 'No experience needed.',
+      'Legal notice', '// Legal information', 'Legal notice', 'Information pursuant to Section 5 DDG',
+      'Contact', 'Person responsible for content pursuant to Section 18(2) MStV',
+      'Andreas Rytina, address as above',
+      'Liability for content',
+      'As a service provider, we are responsible for our own content on these pages under general law. However, we are not obliged to monitor third-party information transmitted or stored. If we become aware of legal violations, we will remove the relevant content promptly.',
+      'Liability for links',
+      'Our website contains links to external third-party websites whose content we cannot control. We accept no liability for that content. The respective provider or operator is always responsible for those pages.',
+      'Copyright',
+      'The content and works we create on these pages are subject to German copyright law. Minecraft is a trademark of Mojang AB or Microsoft. code4future Stuttgart is not affiliated with Mojang or Microsoft.',
+      'Legal notice', 'Privacy', 'More coding opportunities in Stuttgart'
+    ]
+  }
+};
+
+const language = new URLSearchParams(location.search).get('lang');
+const translation = Object.hasOwn(translations, language) ? translations[language] : null;
+
+if (translation) {
+  const text = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (selector === '.badge') {
+      element.lastChild.nodeValue = ' ' + value;
+    } else {
+      element.textContent = value;
+    }
+  };
+  const attribute = (selector, name, value) => {
+    document.querySelector(selector).setAttribute(name, value);
+  };
+
+  document.title = translation.title;
+  attribute('meta[name="description"]', 'content', translation.description);
+  attribute('link[rel="canonical"]', 'href', `https://code4future-stuttgart.de/?lang=${language}`);
+  attribute('.brand', 'aria-label', translation.brand);
+  attribute('.top nav', 'aria-label', translation.navigation);
+  attribute('.language summary', 'aria-label', `${translation.language}, ${language.toUpperCase()}`);
+  text('.language-current', language.toUpperCase());
+  document.querySelector('.language-menu [aria-current]').removeAttribute('aria-current');
+  attribute(`.language-menu [hreflang="${language}"]`, 'aria-current', 'page');
+
+  // The text arrays follow the order of these homepage elements.
+  const selectors = [
+    '.skip', '.top nav a:nth-child(1)', '.top nav a:nth-child(2)', '.top > .button',
+    '.badge', '.title-lead', '.intro', '.actions .button', '.actions .quiet',
+    '.principle .eyebrow', '.principle h2', '.principle p:last-child',
+    '.facts div:nth-child(1) dt', '.facts div:nth-child(2) dt',
+    '.section-head .eyebrow', '.section-head h2', '.section-head h2 + p',
+    ...Array.from({ length: 6 }, (_, index) => {
+      const card = `.module:nth-child(${index + 1})`;
+      return [`${card} b`, `${card} small`, `${card} > p`];
+    }).flat(),
+    '.resource a', '.partner .eyebrow', '.partner h2', '.partner h2 + p',
+    '.partner .muted', '.partner-meta span', '.join .eyebrow', '.join h2',
+    '.join h2 + p', '.join .button', '.join .fineprint',
+    '.impressum summary', '.impressum .eyebrow', '.impressum h2',
+    '.impressum h3:nth-of-type(1)', '.impressum h3:nth-of-type(2)',
+    '.impressum h3:nth-of-type(3)', '.impressum h3:nth-of-type(3) + p',
+    '.impressum h3:nth-of-type(4)', '.impressum h3:nth-of-type(4) + p',
+    '.impressum h3:nth-of-type(5)', '.impressum h3:nth-of-type(5) + p',
+    '.impressum h3:nth-of-type(6)', '.impressum h3:nth-of-type(6) + p',
+    'footer a[href="#impressum"]', 'footer a[href="./datenschutz.html"]', 'footer > a'
+  ];
+  selectors.forEach((selector, index) => text(selector, translation.text[index]));
+  document.querySelector('.impressum h3:nth-of-type(2) + p').firstChild.nodeValue = translation.email + ' ';
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+}
