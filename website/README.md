@@ -1,12 +1,15 @@
 # code4future Stuttgart · Redstone-Design
 
-Statische Website ohne Build, ohne JavaScript und ohne externe Schriftanfragen. Das Redstone-Raster und der Block sind SVGs. Das Würfellogo liegt als PNG vor. Die Pixel-Schrift Silkscreen ist lokal eingebunden; die Lizenz liegt bei.
+Statische Website ohne Build und ohne externe Schriftanfragen. Das Redstone-Raster und der Block sind SVGs. Das Würfellogo liegt als PNG vor. Die Pixel-Schrift Silkscreen ist lokal eingebunden; die Lizenz liegt bei.
 
 ## Aufbau
 - `index.html`: Texte, Mitmachen-Link und sechs aufklappbare Lernmodule
 - `assets/style.css`: Farben, Kachelraster, Typografie und Bildschirmgrößen
+- `assets/languages.js`: Übersetzungen und Sprachwechsel für die Startseite
 - `assets/*.svg`: zwei von ChatGPT erstellte SVG-Grafiken (Redstone-Raster und Block)
 - `assets/silkscreen-*`: lokal eingebundene Schrift und Lizenz
+
+Deutsch ist die Standardsprache. Die weiteren Sprachversionen sind über `?lang=ar`, `?lang=en`, `?lang=fr`, `?lang=pt`, `?lang=es` und `?lang=tr` direkt verlinkbar. Der Sprachwechsel benötigt JavaScript; ohne JavaScript wird die deutsche Seite angezeigt. Ratgeber und Datenschutz bleiben deutschsprachig.
 
 ## Veröffentlichung
 
