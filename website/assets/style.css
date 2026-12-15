@@ -25,6 +25,14 @@ em{font-style:normal;color:var(--green)}h1 strong{color:var(--red)}h1 .amp{font-
 nav{display:flex;gap:clamp(.65rem,2vw,1.6rem);justify-content:center;flex-wrap:wrap}
 nav a,.quiet{font-weight:650;font-size:.92rem;text-decoration:none}
 nav a:hover,.quiet:hover{text-decoration:underline}
+.language{position:relative}
+.language summary{display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:64px;min-height:46px;padding:.5rem .7rem;border:1px solid var(--line);background:#171921;color:var(--white);font-weight:700;cursor:pointer;list-style:none}
+.language summary::-webkit-details-marker{display:none}
+.language summary:hover{border-color:var(--red)}
+.language-menu{position:absolute;z-index:5;inset-block-start:calc(100% + .35rem);inset-inline-end:0;min-width:10rem;padding:.35rem;background:#171921;border:1px solid var(--line);box-shadow:5px 5px 0 #090a0d}
+.language-menu a{display:block;padding:.45rem .65rem;text-decoration:none}
+.language-menu a:hover,.language-menu a[aria-current="page"]{background:#30333f;color:var(--white)}
+.language-menu a[aria-current="page"]::after{content:" ✓"}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.05rem;text-align:center;color:#fff;text-decoration:none;font:700 .88rem/1.35 var(--pixel);border:2px solid;transition:background .15s,transform .15s}
 .button:hover{color:#fff;transform:translateY(-2px)}
 .button.red{background:#a91f28;border-color:#f14e56 #8e1720 #68121b #f14e56;box-shadow:0 4px #480d14}
@@ -103,6 +111,14 @@ footer div{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
 @media(min-width:641px) and (max-width:1049px){h1{font-size:clamp(1.7rem,4.35vw,2.85rem)}.hero-copy{padding:clamp(1.15rem,3.3vw,2.25rem)}}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(1.2rem,5.75vw,2.2rem)}.actions .button{max-width:100%;font-size:.8rem;padding-inline:.7rem}.badge{max-width:100%;letter-spacing:.025em}}
 @media(max-width:350px){.art-caption{font-size:.69rem}h2{font-size:1.16rem}}
+[dir="rtl"] .module summary i{margin-left:0;margin-right:auto}
+[dir="rtl"] .art-code{margin-left:0;margin-right:auto}
+[dir="rtl"] .partner-meta a,[dir="rtl"] .impressum a{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] .button{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal}
+[dir="rtl"] .badge,[dir="rtl"] .eyebrow{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal}
+[dir="rtl"] .facts dd{direction:ltr;unicode-bidi:isolate}
+@media(max-width:640px){.top .language{order:1;margin-inline-start:auto}.top nav{order:3;flex:0 0 100%}.top .button{order:2;max-width:100%;overflow-wrap:anywhere}}
+@media(max-width:360px){.top{gap:.4rem}.brand{gap:.4rem}.brand b{font-size:1rem}.language summary{padding-inline:.45rem}}
 
 /* Datenschutzhinweise: lesbare Abschnitte im bestehenden Kartenlayout. */
 .privacy-notice h1{font-size:clamp(1.45rem,5vw,2.4rem);margin-bottom:1rem}
