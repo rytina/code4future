@@ -253,6 +253,8 @@ if (translation) {
   text('.language-current', language.toUpperCase());
   document.querySelector('.language-menu [aria-current]').removeAttribute('aria-current');
   attribute(`.language-menu [hreflang="${language}"]`, 'aria-current', 'page');
+  document.querySelector('.title-accent .amp').hidden = language === 'en';
+  document.querySelector('.title-accent strong').hidden = language === 'en';
 
   // The text arrays follow the order of these homepage elements.
   const selectors = [
