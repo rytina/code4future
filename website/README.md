@@ -11,6 +11,8 @@ Statische Website ohne Build und ohne externe Schriftanfragen. Das Redstone-Rast
 
 Deutsch ist die Standardsprache. Die weiteren Sprachversionen sind über `?lang=ar`, `?lang=en`, `?lang=fr`, `?lang=pt`, `?lang=es` und `?lang=tr` direkt verlinkbar. Der Sprachwechsel benötigt JavaScript; ohne JavaScript wird die deutsche Seite angezeigt. Ratgeber und Datenschutz bleiben deutschsprachig.
 
+Die Versionsparameter bei `assets/style.css` und `assets/languages.js` in der `index.html` verhindern, dass nach einem Deploy neues HTML mit zwischengespeicherten alten Assets kombiniert wird. Bei Änderungen an diesen Dateien muss der Parameter jeweils erhöht werden.
+
 ## Veröffentlichung
 
 Der Workflow [deploy-pages.yml](../.github/workflows/deploy-pages.yml) veröffentlicht die Dateien aus diesem Verzeichnis am Root der GitHub-Pages-Domain. Die bisherige Repository-Seite wird zusätzlich unter `/gh/` veröffentlicht und weiterhin mit Jekyll gebaut.
