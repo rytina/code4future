@@ -29,7 +29,7 @@ const translations = {
       'Andreas Rytina، العنوان كما سبق', 'المسؤولية عن المحتوى',
       'نحن، بصفتنا مزوّد خدمة، مسؤولون وفقًا للقوانين العامة عن المحتوى الخاص بنا على هذه الصفحات. لكننا غير ملزمين بمراقبة المعلومات التي يرسلها الآخرون أو يخزنونها. إذا علمنا بوجود مخالفة قانونية، فسوف نزيل المحتوى المعني فورًا.',
       'المسؤولية عن الروابط',
-      'يحتوي موقعنا على روابط إلى مواقع خارجية تابعة لجهات أخرى، ولا نتحكم في محتواها. لا نضمن صحة هذه المحتويات الخارجية. والمسؤول دائمًا هو مزوّد الموقع أو مشغّله.',
+      'يحتوي موقعنا على روابط إلى مواقع خارجية تابعة لجهات أخرى، ولا نتحكم في محتواها. لا نقدّم أي ضمانات بشأن هذه المحتويات الخارجية. والمسؤول دائمًا هو مزوّد الموقع أو مشغّله.',
       'حقوق النشر',
       'المحتوى والأعمال التي أنشأناها في هذه الصفحات محمية بموجب حقوق النشر الألمانية. Minecraft علامة تجارية لشركة Mojang AB أو Microsoft. ولا ترتبط code4future Stuttgart بشركة Mojang أو Microsoft.',
       'إشعار قانوني', 'سياسة الخصوصية', 'مزيد من عروض البرمجة في شتوتغارت'
@@ -65,7 +65,7 @@ const translations = {
       'Andreas Rytina, adresse indiquée ci-dessus', 'Responsabilité concernant le contenu',
       'En tant que fournisseur de services, nous sommes responsables, conformément aux lois générales, de notre propre contenu sur ces pages. Nous ne sommes toutefois pas tenus de surveiller les informations transmises ou stockées par des tiers. Si nous avons connaissance d’une violation de la loi, nous supprimons immédiatement le contenu concerné.',
       'Responsabilité concernant les liens',
-      'Notre site contient des liens vers des sites externes de tiers, dont nous ne contrôlons pas le contenu. Nous n’assumons aucune responsabilité pour ces contenus externes. Le responsable est toujours le fournisseur ou l’exploitant concerné.',
+      'Notre site contient des liens vers des sites externes de tiers, dont nous ne contrôlons pas le contenu. Nous ne donnons aucune garantie concernant ces contenus externes. Le responsable est toujours le fournisseur ou l’exploitant concerné.',
       'Droits d’auteur',
       'Les contenus et œuvres que nous créons sur ces pages sont protégés par le droit d’auteur allemand. Minecraft est une marque de Mojang AB ou de Microsoft. code4future Stuttgart n’est pas affilié à Mojang ni à Microsoft.',
       'Mentions légales', 'Politique de confidentialité', 'Autres offres de programmation à Stuttgart'
@@ -101,7 +101,7 @@ const translations = {
       'Andreas Rytina, endereço indicado acima', 'Responsabilidade pelo conteúdo',
       'Como prestador de serviços, somos responsáveis, de acordo com as leis gerais, pelo nosso próprio conteúdo nestas páginas. No entanto, não somos obrigados a monitorizar informações transmitidas ou armazenadas por terceiros. Se tivermos conhecimento de uma violação legal, removeremos imediatamente o conteúdo correspondente.',
       'Responsabilidade por ligações',
-      'O nosso site contém ligações para sites externos de terceiros, cujo conteúdo não podemos controlar. Não assumimos responsabilidade por esses conteúdos externos. A responsabilidade cabe sempre ao respetivo fornecedor ou operador.',
+      'O nosso site contém ligações para sites externos de terceiros, cujo conteúdo não podemos controlar. Não damos quaisquer garantias relativamente a esses conteúdos externos. A responsabilidade cabe sempre ao respetivo fornecedor ou operador.',
       'Direitos de autor',
       'Os conteúdos e obras que criamos nestas páginas estão protegidos pela lei alemã de direitos de autor. Minecraft é uma marca da Mojang AB ou da Microsoft. A code4future Stuttgart não é afiliada à Mojang nem à Microsoft.',
       'Aviso legal', 'Política de privacidade', 'Mais ofertas de programação em Estugarda'
@@ -137,7 +137,7 @@ const translations = {
       'Andreas Rytina, dirección indicada arriba', 'Responsabilidad por los contenidos',
       'Como proveedor de servicios, somos responsables, conforme a las leyes generales, de nuestros propios contenidos en estas páginas. Sin embargo, no estamos obligados a supervisar la información transmitida o almacenada por terceros. Si tenemos conocimiento de una infracción legal, eliminaremos inmediatamente el contenido correspondiente.',
       'Responsabilidad por los enlaces',
-      'Nuestro sitio web contiene enlaces a sitios externos de terceros, cuyo contenido no podemos controlar. No asumimos ninguna responsabilidad por esos contenidos externos. El responsable es siempre el proveedor o administrador correspondiente.',
+      'Nuestro sitio web contiene enlaces a sitios externos de terceros, cuyo contenido no podemos controlar. No ofrecemos ninguna garantía sobre esos contenidos externos. El responsable es siempre el proveedor o administrador correspondiente.',
       'Derechos de autor',
       'Los contenidos y obras que creamos en estas páginas están protegidos por la legislación alemana sobre derechos de autor. Minecraft es una marca de Mojang AB o Microsoft. code4future Stuttgart no está vinculada a Mojang ni a Microsoft.',
       'Aviso legal', 'Política de privacidad', 'Más ofertas de programación en Stuttgart'
@@ -173,7 +173,7 @@ const translations = {
       'Andreas Rytina, adres yukarıdaki gibidir', 'İçerik sorumluluğu',
       'Hizmet sağlayıcı olarak, genel yasalara göre bu sayfalardaki kendi içeriklerimizden sorumluyuz. Ancak başkaları tarafından gönderilen veya saklanan bilgileri izlemek zorunda değiliz. Yasal ihlallerden haberdar olursak ilgili içeriği hemen kaldırırız.',
       'Bağlantılar için sorumluluk',
-      'Sitemizde, içeriklerini kontrol edemediğimiz üçüncü tarafların dış web sitelerine bağlantılar bulunur. Bu dış içerikler için sorumluluk kabul etmeyiz. Sorumluluk her zaman ilgili sağlayıcıya veya site işletmecisine aittir.',
+      'Sitemizde, içeriklerini kontrol edemediğimiz üçüncü tarafların dış web sitelerine bağlantılar bulunur. Bu dış içerikler hakkında hiçbir garanti vermeyiz. Sorumluluk her zaman ilgili sağlayıcıya veya site işletmecisine aittir.',
       'Telif hakkı',
       'Bu sayfalarda oluşturduğumuz içerikler ve eserler Alman telif hakkı yasasıyla korunur. Minecraft, Mojang AB veya Microsoft’un ticari markasıdır. code4future Stuttgart’ın Mojang veya Microsoft ile bağlantısı yoktur.',
       'Yasal bildirim', 'Gizlilik politikası', 'Stuttgart’ta diğer programlama fırsatları'
@@ -220,7 +220,7 @@ const translations = {
       'Liability for content',
       'As a service provider, we are responsible for our own content on these pages under general law. However, we are not obliged to monitor third-party information transmitted or stored. If we become aware of legal violations, we will remove the relevant content promptly.',
       'Liability for links',
-      'Our website contains links to external third-party websites whose content we cannot control. We accept no liability for that content. The respective provider or operator is always responsible for those pages.',
+      'Our website contains links to external third-party websites whose content we cannot control. We make no guarantees about this third-party content. The respective provider or operator is always responsible for those pages.',
       'Copyright',
       'The content and works we create on these pages are subject to German copyright law. Minecraft is a trademark of Mojang AB or Microsoft. code4future Stuttgart is not affiliated with Mojang or Microsoft.',
       'Legal notice', 'Privacy', 'More coding opportunities in Stuttgart'
