@@ -5,6 +5,7 @@ const translations = {
     brand: 'code4future، البداية',
     navigation: 'التنقّل الرئيسي',
     language: 'اختر اللغة',
+    artCaption: 'ورشة ريدستون',
     email: 'البريد الإلكتروني:',
     text: [
       'إلى المحتوى', 'عوالم التعلّم', 'المشروع', 'شارك مجانًا',
@@ -41,6 +42,7 @@ const translations = {
     brand: 'code4future, accueil',
     navigation: 'Navigation principale',
     language: 'Choisir la langue',
+    artCaption: 'ATELIER REDSTONE',
     email: 'E-mail:',
     text: [
       'Aller au contenu', 'Mondes d’apprentissage', 'Le projet', 'Participer gratuitement',
@@ -77,6 +79,7 @@ const translations = {
     brand: 'code4future, início',
     navigation: 'Navegação principal',
     language: 'Escolher idioma',
+    artCaption: 'OFICINA DE REDSTONE',
     email: 'E-mail:',
     text: [
       'Ir para o conteúdo', 'Mundos de aprendizagem', 'O projeto', 'Participar gratuitamente',
@@ -113,6 +116,7 @@ const translations = {
     brand: 'code4future, inicio',
     navigation: 'Navegación principal',
     language: 'Elegir idioma',
+    artCaption: 'TALLER DE REDSTONE',
     email: 'Correo electrónico:',
     text: [
       'Ir al contenido', 'Mundos de aprendizaje', 'El proyecto', 'Participar gratis',
@@ -149,6 +153,7 @@ const translations = {
     brand: 'code4future, başlangıç',
     navigation: 'Ana gezinme',
     language: 'Dil seçin',
+    artCaption: 'REDSTONE ATÖLYESİ',
     email: 'E-posta:',
     text: [
       'İçeriğe geç', 'Öğrenme dünyaları', 'Proje', 'Ücretsiz katıl',
@@ -185,6 +190,7 @@ const translations = {
     brand: 'code4future, home',
     navigation: 'Main navigation',
     language: 'Choose language',
+    artCaption: 'REDSTONE WORKSHOP',
     email: 'Email:',
     text: [
       'Skip to content', 'Learning worlds', 'The project', 'Join for free',
@@ -250,6 +256,7 @@ if (translation) {
   attribute('.brand', 'aria-label', translation.brand);
   attribute('.top nav', 'aria-label', translation.navigation);
   attribute('.language summary', 'aria-label', `${translation.language}, ${language.toUpperCase()}`);
+  text('.art-caption > span:first-of-type', translation.artCaption);
   text('.language-current', language.toUpperCase());
   document.querySelector('.language-menu [aria-current]').removeAttribute('aria-current');
   attribute(`.language-menu [hreflang="${language}"]`, 'aria-current', 'page');

@@ -26,7 +26,7 @@ nav{display:flex;gap:clamp(.65rem,2vw,1.6rem);justify-content:center;flex-wrap:w
 nav a,.quiet{font-weight:650;font-size:.92rem;text-decoration:none}
 nav a:hover,.quiet:hover{text-decoration:underline}
 .language{position:relative}
-.top .language{order:1;margin-inline-start:auto}
+.top .language{order:1;flex:0 0 auto;margin-inline-start:auto}
 .language summary{display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:64px;min-height:46px;padding:.5rem .7rem;border:1px solid var(--line);background:#171921;color:var(--white);font-weight:700;cursor:pointer;list-style:none}
 .language summary::-webkit-details-marker{display:none}
 .language summary:hover{border-color:var(--red)}
