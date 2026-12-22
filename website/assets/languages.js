@@ -1,5 +1,6 @@
 const translations = {
   ar: {
+    cooperation: ["شريكنا في التعاون","بالتعاون مع ","، يتيح code4future للأطفال واليافعين في شتوتغارت تعلّم البرمجة مجانًا وبطريقة ممتعة."],
     title: 'code4future Stuttgart | تعلّم البرمجة باستخدام Minecraft',
     description: 'code4future هي ورشة البرمجة المجانية للأطفال واليافعين في شتوتغارت، باستخدام Minecraft وRedstone وPython.',
     brand: 'code4future، البداية',
@@ -37,6 +38,7 @@ const translations = {
     ]
   },
   fr: {
+    cooperation: ["Notre partenaire","En collaboration avec le ",", code4future permet aux enfants et aux jeunes de Stuttgart d’apprendre à programmer gratuitement et de façon ludique."],
     title: 'code4future Stuttgart | Apprendre à programmer avec Minecraft',
     description: 'code4future est l’atelier gratuit de programmation pour les enfants et les jeunes à Stuttgart, avec Minecraft, Redstone et Python.',
     brand: 'code4future, accueil',
@@ -74,6 +76,7 @@ const translations = {
     ]
   },
   pt: {
+    cooperation: ["O nosso parceiro","Em colaboração com o ",", a code4future permite que crianças e jovens de Estugarda aprendam a programar gratuitamente e de forma lúdica."],
     title: 'code4future Stuttgart | Aprender a programar com Minecraft',
     description: 'code4future é a oficina gratuita de programação para crianças e jovens em Estugarda, com Minecraft, Redstone e Python.',
     brand: 'code4future, início',
@@ -111,6 +114,7 @@ const translations = {
     ]
   },
   es: {
+    cooperation: ["Nuestro colaborador","En colaboración con ",", code4future permite que niños y jóvenes de Stuttgart aprendan a programar gratuitamente y de forma lúdica."],
     title: 'code4future Stuttgart | Aprender a programar con Minecraft',
     description: 'code4future es el taller gratuito de programación para niños y jóvenes en Stuttgart, con Minecraft, Redstone y Python.',
     brand: 'code4future, inicio',
@@ -148,6 +152,7 @@ const translations = {
     ]
   },
   tr: {
+    cooperation: ["İş birliği ortağımız","code4future, "," ile birlikte Stuttgart’taki çocukların ve gençlerin ücretsiz ve eğlenceli bir şekilde programlama öğrenmelerini sağlıyor."],
     title: 'code4future Stuttgart | Minecraft ile programlamayı öğren',
     description: 'code4future, Stuttgart’ta çocuklar ve gençler için Minecraft, Redstone ve Python kullanılan ücretsiz bir programlama atölyesidir.',
     brand: 'code4future, başlangıç',
@@ -185,6 +190,7 @@ const translations = {
     ]
   },
   en: {
+    cooperation: ["Our partner","Together with the ",", code4future enables children and teenagers in Stuttgart to learn coding for free in a playful way."],
     title: 'code4future Stuttgart | Learn to code with Minecraft',
     description: 'code4future is a free coding workshop for children and teenagers in Stuttgart, using Minecraft, Redstone and Python.',
     brand: 'code4future, home',
@@ -286,6 +292,9 @@ if (translation) {
     'footer a[href="#impressum"]', 'footer a[href="./datenschutz.html"]', 'footer > a'
   ];
   selectors.forEach((selector, index) => text(selector, translation.text[index]));
+  text('#cooperation-title', translation.cooperation[0]);
+  text('.cooperation-before', translation.cooperation[1]);
+  text('.cooperation-after', translation.cooperation[2]);
   document.querySelector('.impressum h3:nth-of-type(2) + p').firstChild.nodeValue = translation.email + ' ';
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
