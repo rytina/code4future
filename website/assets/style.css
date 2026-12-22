@@ -84,6 +84,10 @@ nav a:hover,.quiet:hover{text-decoration:underline}
 .closing{margin-top:2.4rem}
 .partner .muted,.fineprint{color:var(--dim);margin-top:.8rem}
 .partner strong{color:var(--white)}
+.cooperation{margin-top:1.05rem;padding-top:.85rem;border-top:1px solid #373a46;overflow-wrap:anywhere}
+.cooperation h3{margin:0 0 .4rem;color:var(--white);font-size:1.05rem;line-height:1.4}
+.cooperation a{color:var(--green);font-weight:650}
+.cooperation a:hover{color:var(--white)}
 .partner-meta{margin-top:1.05rem;padding-top:.85rem;border-top:1px solid #373a46;display:grid;gap:.25rem;font: .84rem/1.6 var(--mono);color:var(--dim)}
 .partner-meta a{color:var(--red);overflow-wrap:anywhere}
 .join{border-top:3px solid #3b8c5c}
