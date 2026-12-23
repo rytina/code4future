@@ -1,8 +1,9 @@
 const translations = {
   ar: {
     cooperation: ["شريكنا في التعاون","بالتعاون مع ","، يتيح code4future للأطفال واليافعين في شتوتغارت تعلّم البرمجة مجانًا وبطريقة ممتعة."],
-    title: 'code4future Stuttgart | تعلّم البرمجة باستخدام Minecraft',
-    description: 'code4future هي ورشة البرمجة المجانية للأطفال واليافعين في شتوتغارت، باستخدام Minecraft وRedstone وPython.',
+    title: 'تعليم البرمجة مجانًا للأطفال في شتوتغارت | code4future',
+    description: 'ورشة برمجة مجانية للأطفال واليافعين من عمر 10 إلى 16 عامًا في شتوتغارت. تعلّم البرمجة بانتظام مع ماينكرافت، دون خبرة سابقة.',
+    learningLink: 'من أولى كتل البرمجة إلى مشروعك الخاص',
     brand: 'code4future، البداية',
     navigation: 'التنقّل الرئيسي',
     language: 'اختر اللغة',
@@ -11,7 +12,7 @@ const translations = {
     text: [
       'إلى المحتوى', 'عوالم التعلّم', 'المشروع', 'شارك مجانًا',
       'ورشة برمجة مفتوحة · من 10 إلى 16 عامًا', 'تعلّم البرمجة مع',
-      'تحكّم في وكيل البناء الخاص بك في Minecraft Education، وجرّب دوائر Redstone، واكتب برامجك الأولى بلغة JavaScript أو Python. مجانًا في شتوتغارت. لا تحتاج إلى خبرة سابقة.',
+      'في شتوتغارت، يتعلّم الأطفال واليافعون البرمجة مجانًا. تحكّم في وكيل البناء الخاص بك في Minecraft Education، وجرّب دوائر Redstone، واكتب برامجك الأولى بلغة JavaScript أو Python. لا تحتاج إلى خبرة سابقة.',
       'اكتشف عوالم التعلّم', 'كيف تشارك', '// المبدأ التربوي', 'فكّر قبل أن تجيب. افهم قبل أن تنسخ.',
       'لا نطلب منكم النسخ بلا تفكير. تحلّون الألغاز، وتجرّبون أفكاركم معًا، وتفهمون كيف تعمل الحلقات والشروط والمتغيّرات.',
       'مجاني ومفتوح', 'الفئة العمرية', '// طريقنا في التعلّم', 'عوالم التعلّم والمهام', 'من أولى كتل البرمجة إلى مشروعك الخاص.',
@@ -23,7 +24,7 @@ const translations = {
       'مشروعك الختامي', 'خطّط، ابنِ، اعرض', 'اختر فكرتك الخاصة، وابنها وحدك أو مع فريق، ثم اعرض ما نجح وما الذي غيّرته.',
       'عرض المنهج الكامل على GitHub', '// عن المشروع', 'معًا من أجل المشاركة الرقمية',
       'code4future Stuttgart مبادرة تعليمية تطوعية في شتوتغارت.',
-      'ينبغي أن يتمكن الأطفال واليافعون من البرمجة وتجربة أفكارهم، بغضّ النظر عمّا يستطيع أهلهم تحمّل تكلفته.',
+      'تُقام ورشة البرمجة مرتين أسبوعيًا، لمدة ساعتين في كل مرة. وهكذا نتيح للأطفال، بغض النظر عن دخل والديهم، الوصول إلى التعليم الرقمي، ونمنحهم أيضًا الوقت والدعم ليصبحوا متمكنين حقًا من البرمجة.',
       'الموقع: شتوتغارت', '// المشاركة', 'هل تحبّ التجربة والابتكار؟',
       'هل عمرك بين 10 و16 عامًا وتريد تجربة البرمجة؟ إذا كنت مهتمًا بالمشاركة من المنزل، فاكتب إلينا بمساعدة والديك.',
       'اطلب المشاركة', 'لا حاجة إلى خبرة سابقة.', 'إشعار قانوني', '// معلومات قانونية', 'إشعار قانوني',
@@ -34,13 +35,14 @@ const translations = {
       'يحتوي موقعنا على روابط إلى مواقع خارجية تابعة لجهات أخرى، ولا نتحكم في محتواها. لا نقدّم أي ضمانات بشأن هذه المحتويات الخارجية. والمسؤول دائمًا هو مزوّد الموقع أو مشغّله.',
       'حقوق النشر',
       'المحتوى والأعمال التي أنشأناها في هذه الصفحات محمية بموجب حقوق النشر الألمانية. Minecraft علامة تجارية لشركة Mojang AB أو Microsoft. ولا ترتبط code4future Stuttgart بشركة Mojang أو Microsoft.',
-      'إشعار قانوني', 'سياسة الخصوصية', 'مزيد من عروض البرمجة في شتوتغارت'
+      'إشعار قانوني', 'سياسة الخصوصية', 'مزيد من عروض البرمجة للأطفال في شتوتغارت (بالألمانية)'
     ]
   },
   fr: {
     cooperation: ["Notre partenaire","En collaboration avec le ",", code4future permet aux enfants et aux jeunes de Stuttgart d’apprendre à programmer gratuitement et de façon ludique."],
-    title: 'code4future Stuttgart | Apprendre à programmer avec Minecraft',
-    description: 'code4future est l’atelier gratuit de programmation pour les enfants et les jeunes à Stuttgart, avec Minecraft, Redstone et Python.',
+    title: 'Programmation gratuite pour les enfants à Stuttgart | code4future',
+    description: 'Atelier gratuit de programmation à Stuttgart pour les 10–16 ans. Apprentissage régulier avec Minecraft, sans expérience préalable.',
+    learningLink: 'Des premiers blocs de programmation à ton propre projet',
     brand: 'code4future, accueil',
     navigation: 'Navigation principale',
     language: 'Choisir la langue',
@@ -49,7 +51,7 @@ const translations = {
     text: [
       'Aller au contenu', 'Mondes d’apprentissage', 'Le projet', 'Participer gratuitement',
       'Atelier de programmation ouvert · 10–16 ans', 'Apprendre à programmer avec',
-      'Contrôle ton propre agent de construction dans Minecraft Education, expérimente les circuits Redstone et écris tes premiers programmes en JavaScript ou en Python. Gratuit à Stuttgart. Aucune expérience préalable nécessaire.',
+      'À Stuttgart, les enfants et les jeunes apprennent à programmer gratuitement. Contrôle ton propre agent de construction dans Minecraft Education, expérimente les circuits Redstone et écris tes premiers programmes en JavaScript ou en Python. Aucune expérience préalable nécessaire.',
       'Découvrir les mondes d’apprentissage', 'Comment participer', '// Notre principe pédagogique', 'Réfléchir avant de répondre. Comprendre avant de copier.',
       'Ici, on ne recopie pas sans réfléchir. Tu résous des énigmes, tu testes tes idées en équipe et tu comprends comment fonctionnent les boucles, les conditions et les variables.',
       'Gratuit et ouvert', 'Tranche d’âge', '// Notre parcours d’apprentissage', 'Nos mondes d’apprentissage et nos défis', 'Des premiers blocs de programmation à ton propre projet.',
@@ -61,7 +63,7 @@ const translations = {
       'Ton projet final', 'Planifier, construire, présenter', 'Choisis ta propre idée, construis-la seul ou en équipe, puis montre ce qui a fonctionné et ce que tu as changé.',
       'Voir le programme complet sur GitHub', '// À propos du projet', 'Ensemble pour la participation numérique',
       'code4future Stuttgart est une initiative éducative bénévole à Stuttgart.',
-      'Les enfants et les jeunes doivent pouvoir programmer et essayer leurs propres idées, quelles que soient les possibilités financières de leurs parents.',
+      'Notre atelier de programmation se déroule deux fois par semaine, à raison de deux heures par séance. Ainsi, quels que soient les revenus de leurs parents, les enfants ont non seulement accès à l’éducation numérique, mais aussi le temps et l’accompagnement nécessaires pour vraiment maîtriser la programmation.',
       'Lieu : Stuttgart', '// Participer', 'Envie de bricoler et d’expérimenter ?',
       'Tu as entre 10 et 16 ans et tu aimerais essayer la programmation ? Si tu souhaites participer depuis chez toi, écris-nous avec l’aide de tes parents pour nous faire part de ton intérêt.',
       'Demander à participer', 'Aucune expérience préalable nécessaire.', 'Mentions légales', '// Informations légales', 'Mentions légales',
@@ -72,13 +74,14 @@ const translations = {
       'Notre site contient des liens vers des sites externes de tiers, dont nous ne contrôlons pas le contenu. Nous ne donnons aucune garantie concernant ces contenus externes. Le responsable est toujours le fournisseur ou l’exploitant concerné.',
       'Droits d’auteur',
       'Les contenus et œuvres que nous créons sur ces pages sont protégés par le droit d’auteur allemand. Minecraft est une marque de Mojang AB ou de Microsoft. code4future Stuttgart n’est pas affilié à Mojang ni à Microsoft.',
-      'Mentions légales', 'Politique de confidentialité', 'Autres offres de programmation à Stuttgart'
+      'Mentions légales', 'Politique de confidentialité', 'Autres offres de programmation pour enfants à Stuttgart (en allemand)'
     ]
   },
   pt: {
     cooperation: ["O nosso parceiro","Em colaboração com o ",", a code4future permite que crianças e jovens de Estugarda aprendam a programar gratuitamente e de forma lúdica."],
-    title: 'code4future Stuttgart | Aprender a programar com Minecraft',
-    description: 'code4future é a oficina gratuita de programação para crianças e jovens em Estugarda, com Minecraft, Redstone e Python.',
+    title: 'Programação gratuita para crianças em Estugarda | code4future',
+    description: 'Oficina gratuita de programação em Estugarda para crianças e jovens dos 10 aos 16 anos. Aprendizagem regular com Minecraft, sem experiência prévia.',
+    learningLink: 'Dos primeiros blocos de programação ao teu próprio projeto',
     brand: 'code4future, início',
     navigation: 'Navegação principal',
     language: 'Escolher idioma',
@@ -87,7 +90,7 @@ const translations = {
     text: [
       'Ir para o conteúdo', 'Mundos de aprendizagem', 'O projeto', 'Participar gratuitamente',
       'Oficina aberta de programação · 10–16 anos', 'Aprender a programar com',
-      'Controla o teu próprio agente de construção no Minecraft Education, experimenta circuitos de Redstone e escreve os teus primeiros programas em JavaScript ou Python. Gratuito em Estugarda. Não precisas de experiência prévia.',
+      'Em Estugarda, as crianças e os jovens aprendem a programar gratuitamente. Controla o teu próprio agente de construção no Minecraft Education, experimenta circuitos de Redstone e escreve os teus primeiros programas em JavaScript ou Python. Não precisas de experiência prévia.',
       'Descobrir mundos de aprendizagem', 'Como participar', '// O nosso princípio pedagógico', 'Pensar antes de responder. Compreender antes de copiar.',
       'Aqui não copiamos sem pensar. Resolves desafios, experimentas as tuas ideias em equipa e percebes como funcionam os ciclos, as condições e as variáveis.',
       'Gratuito e aberto', 'Faixa etária', '// O nosso caminho de aprendizagem', 'Os nossos mundos de aprendizagem e desafios', 'Dos primeiros blocos de programação ao teu próprio projeto.',
@@ -99,7 +102,7 @@ const translations = {
       'O teu projeto final', 'Planear, construir, apresentar', 'Escolhe a tua própria ideia, constrói-a sozinho ou em equipa e mostra no final o que funcionou e o que mudaste.',
       'Ver o currículo completo no GitHub', '// Sobre o projeto', 'Juntos pela participação digital',
       'code4future Stuttgart é uma iniciativa educativa voluntária em Estugarda.',
-      'As crianças e os jovens devem poder programar e experimentar as suas próprias ideias, independentemente do que os seus pais podem pagar.',
+      'A nossa oficina de programação realiza-se duas vezes por semana, com sessões de duas horas. Assim, independentemente do rendimento dos pais, as crianças têm não só acesso à educação digital, mas também o tempo e o acompanhamento de que precisam para se tornarem realmente competentes em programação.',
       'Localização: Estugarda', '// Participar', 'Gostas de experimentar?',
       'Tens entre 10 e 16 anos e gostarias de experimentar programação? Se tens interesse em participar a partir de casa, escreve-nos com a ajuda dos teus pais.',
       'Pedir participação', 'Não é necessária experiência prévia.', 'Aviso legal', '// Informações legais', 'Aviso legal',
@@ -110,13 +113,14 @@ const translations = {
       'O nosso site contém ligações para sites externos de terceiros, cujo conteúdo não podemos controlar. Não damos quaisquer garantias relativamente a esses conteúdos externos. A responsabilidade cabe sempre ao respetivo fornecedor ou operador.',
       'Direitos de autor',
       'Os conteúdos e obras que criamos nestas páginas estão protegidos pela lei alemã de direitos de autor. Minecraft é uma marca da Mojang AB ou da Microsoft. A code4future Stuttgart não é afiliada à Mojang nem à Microsoft.',
-      'Aviso legal', 'Política de privacidade', 'Mais ofertas de programação em Estugarda'
+      'Aviso legal', 'Política de privacidade', 'Mais ofertas de programação para crianças em Estugarda (em alemão)'
     ]
   },
   es: {
     cooperation: ["Nuestro colaborador","En colaboración con ",", code4future permite que niños y jóvenes de Stuttgart aprendan a programar gratuitamente y de forma lúdica."],
-    title: 'code4future Stuttgart | Aprender a programar con Minecraft',
-    description: 'code4future es el taller gratuito de programación para niños y jóvenes en Stuttgart, con Minecraft, Redstone y Python.',
+    title: 'Programación gratuita para niños en Stuttgart | code4future',
+    description: 'Taller gratuito de programación en Stuttgart para niños y jóvenes de 10 a 16 años. Aprende con Minecraft de forma regular, sin experiencia previa.',
+    learningLink: 'Desde los primeros bloques de programación hasta tu propio proyecto',
     brand: 'code4future, inicio',
     navigation: 'Navegación principal',
     language: 'Elegir idioma',
@@ -125,7 +129,7 @@ const translations = {
     text: [
       'Ir al contenido', 'Mundos de aprendizaje', 'El proyecto', 'Participar gratis',
       'Taller abierto de programación · 10–16 años', 'Aprender a programar con',
-      'Controla tu propio agente de construcción en Minecraft Education, experimenta con circuitos de Redstone y escribe tus primeros programas en JavaScript o Python. Gratis en Stuttgart. No necesitas experiencia previa.',
+      'En Stuttgart, los niños y jóvenes aprenden a programar gratis. Controla tu propio agente de construcción en Minecraft Education, experimenta con circuitos de Redstone y escribe tus primeros programas en JavaScript o en Python. No necesitas experiencia previa.',
       'Descubrir mundos de aprendizaje', 'Cómo participar', '// Nuestro principio educativo', 'Pensar antes de responder. Entender antes de copiar.',
       'Aquí no copiamos sin pensar. Resuelves acertijos, pruebas tus ideas en equipo y entiendes cómo funcionan los bucles, las condiciones y las variables.',
       'Gratis y abierto', 'Grupo de edad', '// Nuestro camino de aprendizaje', 'Nuestros mundos de aprendizaje y retos', 'Desde los primeros bloques de programación hasta tu propio proyecto.',
@@ -137,7 +141,7 @@ const translations = {
       'Tu proyecto final', 'Planificar, construir, presentar', 'Elige tu propia idea, constrúyela solo o en equipo y enseña al final qué funcionó y qué cambiaste.',
       'Ver el programa completo en GitHub', '// Sobre el proyecto', 'Juntos por la participación digital',
       'code4future Stuttgart es una iniciativa educativa voluntaria en Stuttgart.',
-      'Los niños y jóvenes deberían poder programar y probar sus propias ideas, independientemente de lo que sus padres puedan pagar.',
+      'Nuestro taller de programación se realiza dos veces por semana, con sesiones de dos horas. Así, independientemente de los ingresos de sus padres, los niños no solo tienen acceso a la educación digital, sino también el tiempo y el acompañamiento necesarios para llegar a dominar la programación.',
       'Ubicación: Stuttgart', '// Participa', '¿Te apetece experimentar?',
       '¿Tienes entre 10 y 16 años y te gustaría probar la programación? Si te interesa participar desde casa, escríbenos con ayuda de tus padres.',
       'Solicitar participación', 'No hace falta experiencia previa.', 'Aviso legal', '// Información legal', 'Aviso legal',
@@ -148,13 +152,14 @@ const translations = {
       'Nuestro sitio web contiene enlaces a sitios externos de terceros, cuyo contenido no podemos controlar. No ofrecemos ninguna garantía sobre esos contenidos externos. El responsable es siempre el proveedor o administrador correspondiente.',
       'Derechos de autor',
       'Los contenidos y obras que creamos en estas páginas están protegidos por la legislación alemana sobre derechos de autor. Minecraft es una marca de Mojang AB o Microsoft. code4future Stuttgart no está vinculada a Mojang ni a Microsoft.',
-      'Aviso legal', 'Política de privacidad', 'Más ofertas de programación en Stuttgart'
+      'Aviso legal', 'Política de privacidad', 'Más ofertas de programación para niños en Stuttgart (en alemán)'
     ]
   },
   tr: {
     cooperation: ["İş birliği ortağımız","code4future, "," ile birlikte Stuttgart’taki çocukların ve gençlerin ücretsiz ve eğlenceli bir şekilde programlama öğrenmelerini sağlıyor."],
-    title: 'code4future Stuttgart | Minecraft ile programlamayı öğren',
-    description: 'code4future, Stuttgart’ta çocuklar ve gençler için Minecraft, Redstone ve Python kullanılan ücretsiz bir programlama atölyesidir.',
+    title: 'Stuttgart’ta çocuklar için ücretsiz programlama eğitimi | code4future',
+    description: 'Stuttgart’ta 10–16 yaş arası çocuklar ve gençler için ücretsiz programlama atölyesi. Minecraft ile düzenli öğrenme, önceden deneyim gerekmiyor.',
+    learningLink: 'İlk programlama bloklarından kendi projene kadar',
     brand: 'code4future, başlangıç',
     navigation: 'Ana gezinme',
     language: 'Dil seçin',
@@ -163,7 +168,7 @@ const translations = {
     text: [
       'İçeriğe geç', 'Öğrenme dünyaları', 'Proje', 'Ücretsiz katıl',
       'Açık programlama atölyesi · 10–16 yaş', 'Programlamayı öğren:',
-      'Minecraft Education’da kendi yapı ajanını yönet, Redstone devrelerini dene ve JavaScript ya da Python ile ilk programlarını yaz. Stuttgart’ta ücretsiz. Önceden deneyim gerekmez.',
+      'Stuttgart’ta çocuklar ve gençler ücretsiz olarak programlama öğreniyor. Minecraft Education’da kendi yapı ajanını yönet, Redstone devrelerini dene ve JavaScript ya da Python ile ilk programlarını yaz. Önceden deneyim gerekmez.',
       'Öğrenme dünyalarını keşfet', 'Nasıl katılabilirsin?', '// Eğitim ilkemiz', 'Cevaplamadan önce düşün. Kopyalamadan önce anla.',
       'Burada düşünmeden kopyalama yapmayız. Bulmacaları çözersin, fikirlerini ekibinle denersin ve döngülerin, koşulların ve değişkenlerin nasıl çalıştığını anlarsın.',
       'Ücretsiz ve açık', 'Yaş grubu', '// Öğrenme yolumuz', 'Öğrenme dünyalarımız ve görevlerimiz', 'İlk programlama bloklarından kendi projene kadar.',
@@ -175,7 +180,7 @@ const translations = {
       'Bitirme projen', 'Planla, inşa et, sun', 'Kendi fikrini seç, tek başına ya da ekibinle yap ve sonunda neyin işe yaradığını ve neyi değiştirdiğini göster.',
       'Tam müfredatı GitHub’da görüntüle', '// Proje hakkında', 'Dijital katılım için birlikte',
       'code4future Stuttgart, Stuttgart’ta gönüllü bir eğitim girişimidir.',
-      'Çocuklar ve gençler, ailelerinin maddi imkânlarından bağımsız olarak programlama yapabilmeli ve kendi fikirlerini deneyebilmelidir.',
+      'Programlama atölyemiz haftada iki kez, her seferinde iki saat sürüyor. Böylece çocuklar, ailelerinin gelirinden bağımsız olarak yalnızca dijital eğitime erişmekle kalmıyor; programlamada gerçekten iyi olmak için gereken zamanı ve desteği de buluyor.',
       'Konum: Stuttgart', '// Katıl', 'Bir şeyler denemek ister misin?',
       '10–16 yaşları arasında mısın ve programlamayı denemek istiyor musun? Evden katılmak ilgini çekiyorsa ailenle birlikte bize yazabilirsin.',
       'Katılım talep et', 'Önceden deneyim gerekmez.', 'Yasal bildirim', '// Yasal bilgiler', 'Yasal bildirim',
@@ -186,13 +191,14 @@ const translations = {
       'Sitemizde, içeriklerini kontrol edemediğimiz üçüncü tarafların dış web sitelerine bağlantılar bulunur. Bu dış içerikler hakkında hiçbir garanti vermeyiz. Sorumluluk her zaman ilgili sağlayıcıya veya site işletmecisine aittir.',
       'Telif hakkı',
       'Bu sayfalarda oluşturduğumuz içerikler ve eserler Alman telif hakkı yasasıyla korunur. Minecraft, Mojang AB veya Microsoft’un ticari markasıdır. code4future Stuttgart’ın Mojang veya Microsoft ile bağlantısı yoktur.',
-      'Yasal bildirim', 'Gizlilik politikası', 'Stuttgart’ta diğer programlama fırsatları'
+      'Yasal bildirim', 'Gizlilik politikası', 'Stuttgart’ta çocuklar için diğer programlama fırsatları (Almanca)'
     ]
   },
   en: {
     cooperation: ["Our partner","Together with the ",", code4future enables children and teenagers in Stuttgart to learn coding for free in a playful way."],
-    title: 'code4future Stuttgart | Learn to code with Minecraft',
-    description: 'code4future is a free coding workshop for children and teenagers in Stuttgart, using Minecraft, Redstone and Python.',
+    title: 'Free coding for children in Stuttgart | code4future',
+    description: 'A free coding workshop in Stuttgart for children and teenagers aged 10–16. Learn to code regularly with Minecraft, no prior experience needed.',
+    learningLink: 'From your first coding blocks to your own project',
     brand: 'code4future, home',
     navigation: 'Main navigation',
     language: 'Choose language',
@@ -201,7 +207,7 @@ const translations = {
     text: [
       'Skip to content', 'Learning worlds', 'The project', 'Join for free',
       'Open coding workshop · ages 10–16', 'Learn to code with',
-      'Control your own builder agent in Minecraft Education, tinker with Redstone circuits and write your first programs in JavaScript or Python. Free in Stuttgart. You do not need any experience.',
+      'Children and teenagers in Stuttgart can learn to code for free. Control your own builder agent in Minecraft Education, tinker with Redstone circuits and write your first programs in JavaScript or Python. You do not need any experience.',
       'Explore learning worlds', 'How to join',
       '// Our approach to learning', 'Think before answering. Understand before copying.',
       'We do not just copy things down. You solve puzzles, try out your ideas as a team and learn how loops, conditions and variables work.',
@@ -222,7 +228,7 @@ const translations = {
       'See the full curriculum on GitHub',
       '// About the project', 'Together for digital inclusion',
       'code4future Stuttgart is a volunteer-run educational initiative in Stuttgart.',
-      'Children and teenagers should be able to learn coding and try out their own ideas, regardless of what their parents can afford.',
+      'Our coding workshop meets twice a week for two hours each time. That gives children not just access to digital education, but also the time and support to become really good at coding, regardless of their parents’ income.',
       'Location: Stuttgart', '// Join in', 'Ready to tinker?',
       'Are you between 10 and 16 and interested in trying out coding? If you’d like to take part from home, ask a parent to help you get in touch.',
       'Ask to join', 'No experience needed.',
@@ -235,7 +241,7 @@ const translations = {
       'Our website contains links to external third-party websites whose content we cannot control. We make no guarantees about this third-party content. The respective provider or operator is always responsible for those pages.',
       'Copyright',
       'The content and works we create on these pages are subject to German copyright law. Minecraft is a trademark of Mojang AB or Microsoft. code4future Stuttgart is not affiliated with Mojang or Microsoft.',
-      'Legal notice', 'Privacy', 'More coding opportunities in Stuttgart'
+      'Legal notice', 'Privacy', 'More coding opportunities for children in Stuttgart (in German)'
     ]
   }
 };
@@ -280,7 +286,7 @@ if (translation) {
       const card = `.module:nth-child(${index + 1})`;
       return [`${card} b`, `${card} small`, `${card} > p`];
     }).flat(),
-    '.resource a', '.partner .eyebrow', '.partner h2', '.partner h2 + p',
+    '#lernwelten .resource a', '.partner .eyebrow', '.partner h2', '.partner h2 + p',
     '.partner .muted', '.partner-meta span', '.join .eyebrow', '.join h2',
     '.join h2 + p', '.join .button', '.join .fineprint',
     '.impressum summary', '.impressum .eyebrow', '.impressum h2',
@@ -292,6 +298,7 @@ if (translation) {
     'footer a[href="#impressum"]', 'footer a[href="./datenschutz.html"]', 'footer > a'
   ];
   selectors.forEach((selector, index) => text(selector, translation.text[index]));
+  text('.project-learning-link', translation.learningLink);
   text('#cooperation-title', translation.cooperation[0]);
   text('.cooperation-before', translation.cooperation[1]);
   text('.cooperation-after', translation.cooperation[2]);
