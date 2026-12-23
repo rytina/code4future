@@ -82,7 +82,8 @@ nav a:hover,.quiet:hover{text-decoration:underline}
 .glyph.grass{color:var(--green)}.glyph.cyan{color:var(--blue)}.glyph.rose{color:var(--red)}.glyph.gold{color:var(--yellow)}
 .resource{margin:.85rem 0 0;font-size:.92rem;font-weight:650;color:var(--green)}
 .closing{margin-top:2.4rem}
-.partner .muted,.fineprint{color:var(--dim);margin-top:.8rem}
+.partner .muted{color:var(--body);margin-top:.8rem}
+.fineprint{color:var(--dim);margin-top:.8rem}
 .partner strong{color:var(--white)}
 .cooperation{margin-top:1.05rem;padding-top:.85rem;border-top:1px solid #373a46;overflow-wrap:anywhere}
 .cooperation h3{margin:0 0 .4rem;color:var(--white);font-size:1.05rem;line-height:1.4}
