@@ -1,5 +1,6 @@
 const translations = {
   ar: {
+    workshop: ["// لمحات","ورشة البرمجة لدينا","نظرة داخل ورشة البرمجة مع السبورة والحواسيب المحمولة والأطفال أثناء البرمجة.","أطفال يعملون معًا على مشاريع ماينكرافت على عدة حواسيب محمولة.","المجموعة تعمل معًا حول طاولة بها حواسيب محمولة في ورشة البرمجة."],
     cooperation: ["شريكنا في التعاون","بالتعاون مع ","، يتيح code4future للأطفال واليافعين في شتوتغارت تعلّم البرمجة مجانًا وبطريقة ممتعة."],
     title: 'تعليم البرمجة مجانًا للأطفال في شتوتغارت | code4future',
     description: 'ورشة برمجة مجانية للأطفال واليافعين من عمر 10 إلى 16 عامًا في شتوتغارت. تعلّم البرمجة بانتظام مع ماينكرافت، دون خبرة سابقة.',
@@ -39,6 +40,7 @@ const translations = {
     ]
   },
   fr: {
+    workshop: ["// En images","Notre atelier de programmation","Vue de l’atelier de programmation avec le tableau, les ordinateurs portables et les enfants en train de programmer.","Des enfants travaillent ensemble sur leurs projets Minecraft sur plusieurs ordinateurs portables.","Le groupe expérimente ensemble autour d’une table équipée d’ordinateurs portables."],
     cooperation: ["Notre partenaire","En collaboration avec le ",", code4future permet aux enfants et aux jeunes de Stuttgart d’apprendre à programmer gratuitement et de façon ludique."],
     title: 'Programmation gratuite pour les enfants à Stuttgart | code4future',
     description: 'Atelier gratuit de programmation à Stuttgart pour les 10–16 ans. Apprentissage régulier avec Minecraft, sans expérience préalable.',
@@ -78,6 +80,7 @@ const translations = {
     ]
   },
   pt: {
+    workshop: ["// Por dentro","Nossa oficina de programação","Vista da oficina de programação com quadro, computadores portáteis e crianças a programar.","Crianças trabalham juntas nos seus projetos de Minecraft em vários computadores portáteis.","O grupo experimenta em conjunto à volta de uma mesa com computadores portáteis."],
     cooperation: ["O nosso parceiro","Em colaboração com o ",", a code4future permite que crianças e jovens de Estugarda aprendam a programar gratuitamente e de forma lúdica."],
     title: 'Programação gratuita para crianças em Estugarda | code4future',
     description: 'Oficina gratuita de programação em Estugarda para crianças e jovens dos 10 aos 16 anos. Aprendizagem regular com Minecraft, sem experiência prévia.',
@@ -117,6 +120,7 @@ const translations = {
     ]
   },
   es: {
+    workshop: ["// Así trabajamos","Nuestro taller de programación","Vista del taller de programación con pizarra, portátiles y niños programando.","Los niños trabajan juntos en sus proyectos de Minecraft en varios portátiles.","El grupo experimenta en equipo alrededor de una mesa con portátiles."],
     cooperation: ["Nuestro colaborador","En colaboración con ",", code4future permite que niños y jóvenes de Stuttgart aprendan a programar gratuitamente y de forma lúdica."],
     title: 'Programación gratuita para niños en Stuttgart | code4future',
     description: 'Taller gratuito de programación en Stuttgart para niños y jóvenes de 10 a 16 años. Aprende con Minecraft de forma regular, sin experiencia previa.',
@@ -156,6 +160,7 @@ const translations = {
     ]
   },
   tr: {
+    workshop: ["// Atölyeden görüntüler","Programlama atölyemiz","Tahta, dizüstü bilgisayarlar ve programlama yapan çocuklarla atölyeden bir görünüm.","Çocuklar birkaç dizüstü bilgisayarda Minecraft projeleri üzerinde birlikte çalışıyor.","Grup, dizüstü bilgisayarların bulunduğu masada birlikte denemeler yapıyor."],
     cooperation: ["İş birliği ortağımız","code4future, "," ile birlikte Stuttgart’taki çocukların ve gençlerin ücretsiz ve eğlenceli bir şekilde programlama öğrenmelerini sağlıyor."],
     title: 'Stuttgart’ta çocuklar için ücretsiz programlama eğitimi | code4future',
     description: 'Stuttgart’ta 10–16 yaş arası çocuklar ve gençler için ücretsiz programlama atölyesi. Minecraft ile düzenli öğrenme, önceden deneyim gerekmiyor.',
@@ -195,6 +200,7 @@ const translations = {
     ]
   },
   en: {
+    workshop: ["// Inside the workshop","Our coding workshop","A view of the coding workshop with the board, laptops and children programming.","Children work together on their Minecraft projects on several laptops.","The group experiments together around a table with laptops in the coding workshop."],
     cooperation: ["Our partner","Together with the ",", code4future enables children and teenagers in Stuttgart to learn coding for free in a playful way."],
     title: 'Free coding for children in Stuttgart | code4future',
     description: 'A free coding workshop in Stuttgart for children and teenagers aged 10–16. Learn to code regularly with Minecraft, no prior experience needed.',
@@ -298,6 +304,11 @@ if (translation) {
     'footer a[href="#impressum"]', 'footer a[href="./datenschutz.html"]', 'footer > a'
   ];
   selectors.forEach((selector, index) => text(selector, translation.text[index]));
+  text('#einblicke .eyebrow', translation.workshop[0]);
+  text('#workshop-title', translation.workshop[1]);
+  document.querySelectorAll('.workshop-grid img').forEach((img, index) => {
+    img.alt = translation.workshop[index + 2];
+  });
   text('.project-learning-link', translation.learningLink);
   text('#cooperation-title', translation.cooperation[0]);
   text('.cooperation-before', translation.cooperation[1]);
