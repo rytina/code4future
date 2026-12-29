@@ -8,9 +8,7 @@ Innerhalb derselben Welt kannst du Strukturen speichern und wieder laden. Wie ab
 
 Deshalb haben wir den [Python-Konverter](mcstructure6.py) entwickelt. Du exportierst die Burg in sechs Teilen. Der Konverter erstellt daraus eine einzige Bauanleitung für MakeCode. Der Code Builder führt sie in der Serverwelt aus und baut die Burg an der gewählten Stelle nach.
 
-[Unser Funktionswunsch im Minecraft-Education-Forum – einzelne Strukturdateien direkt auf dem Server importieren](mcstructure6.py) macht daraus eine einzige Bauanleitung für MakeCode. In der Serverwelt führt der Code Builder diese Anleitung aus und setzt die Blöcke wieder zusammen. Ein Verhaltenspaket brauchst du dafür nicht.
-
-[Hintergrund zum Dateiimport auf Dedicated Servern im Minecraft-Education-Forum
+Im Forumsbeitrag [Native .mcstructure file import for Minecraft Education Dedicated Servers](https://edusupport.minecraft.net/hc/en-us/community/posts/57106930639252-Native-mcstructure-file-import-for-Minecraft-Education-Dedicated-Servers) schlägt code4future eine gemeinsame Bibliothek für Bauwerke auf dem Server vor. Lehrkräfte und Serveradministratoren mit den nötigen Rechten sollen einzelne Dateien direkt importieren und die Bauwerke per Strukturblock oder `/structure load` platzieren können. So ließe sich etwa die Burg hinzufügen, ohne die ganze Serverwelt auszutauschen.
 
 > **Arbeite mit einer Kopie der Ausgangswelt und sichere die Zielwelt vor dem Bau.** Auch Luft wird übertragen. Ein zu hoher Auswahlrahmen kann Gebäude über dem Bauplatz entfernen.
 
