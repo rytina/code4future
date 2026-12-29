@@ -2,11 +2,15 @@
 
 ## Warum gibt es diesen Konverter?
 
-Deine Klasse hat in einer lokalen Welt einen See gebaut. Jetzt möchte sie auf dem gemeinsamen Minecraft Education Dedicated Server ein Bootsrennen veranstalten. In unserer Serverwelt können wir die gespeicherten `.mcstructure`-Dateien nicht direkt über den Strukturblock importieren.
+Bei code4future möchten wir Bauwerke der Kinder in weiteren Projekten wiederverwenden. Stell dir vor, deine Gruppe hat in einer lokalen Welt einen See gebaut. Für ein Bootsrennen wollt ihr den See auf euren gemeinsamen Minecraft Education Dedicated Server übertragen und alle anderen Bauwerke in der Serverwelt behalten.
 
-Mit diesem Werkzeug kannst du das Bauwerk trotzdem mitnehmen. Du exportierst es in der lokalen Welt in sechs Teilen. [Der Python-Konverter](mcstructure6.py) macht daraus eine einzige Bauanleitung für MakeCode. In der Serverwelt führt der Code Builder diese Anleitung aus und setzt die Blöcke wieder zusammen. Ein Verhaltenspaket brauchst du dafür nicht.
+Innerhalb derselben Welt kannst du Strukturen speichern und wieder laden. Wie aber kommt der See aus einer anderen Welt auf den Server? Für den direkten Import einzelner `.mcstructure`-Dateien ohne Verhaltenspaket haben wir bisher keine dokumentierte Anleitung für Minecraft Education Dedicated Server gefunden.
 
-[Hintergrund zum Dateiimport auf Dedicated Servern im Minecraft-Education-Forum](https://edusupport.minecraft.net/hc/en-us/community/posts/57106930639252-Native-mcstructure-file-import-for-Minecraft-Education-Dedicated-Servers)
+Deshalb haben wir den [Python-Konverter](mcstructure6.py) entwickelt. Du exportierst den See in sechs Teilen. Der Konverter erstellt daraus eine einzige Bauanleitung für MakeCode. Der Code Builder führt sie in der Serverwelt aus und baut den See an der gewählten Stelle nach.
+
+[Unser Funktionswunsch im Minecraft-Education-Forum – einzelne Strukturdateien direkt auf dem Server importieren](mcstructure6.py) macht daraus eine einzige Bauanleitung für MakeCode. In der Serverwelt führt der Code Builder diese Anleitung aus und setzt die Blöcke wieder zusammen. Ein Verhaltenspaket brauchst du dafür nicht.
+
+[Hintergrund zum Dateiimport auf Dedicated Servern im Minecraft-Education-Forum
 
 > **Arbeite mit einer Kopie der Ausgangswelt und sichere die Zielwelt vor dem Bau.** Auch Luft wird übertragen. Ein zu hoher Auswahlrahmen kann Gebäude über dem Bauplatz entfernen. Beim ursprünglichen See reichte er bis Y = 277.
 
