@@ -1,4 +1,4 @@
-# Sechs Minecraft-Strukturen mit MakeCode nachbauen
+# Minecraft-Strukturen mit MakeCode nachbauen
 
 ## Warum gibt es diesen Konverter?
 
