@@ -1,0 +1,133 @@
+# Sechs Minecraft-Strukturen mit MakeCode nachbauen
+
+## Warum gibt es diesen Konverter?
+
+Bei code4future möchten wir Bauwerke der Kinder in weiteren Projekten wiederverwenden. Stell dir vor, deine Gruppe hat in einer lokalen Welt eine Burg gebaut. Für eine gemeinsame Schatzsuche wollt ihr die Burg auf euren gemeinsamen Minecraft Education Dedicated Server übertragen und alle anderen Bauwerke in der Serverwelt behalten.
+
+Innerhalb derselben Welt kannst du Strukturen speichern und wieder laden. Wie aber kommt die Burg aus einer anderen Welt auf den Server? Für den direkten Import einzelner `.mcstructure`-Dateien ohne Verhaltenspaket haben wir bisher keine dokumentierte Anleitung für Minecraft Education Dedicated Server gefunden.
+
+Deshalb haben wir den [Python-Konverter](mcstructure6.py) entwickelt. Du exportierst die Burg in sechs Teilen. Der Konverter erstellt daraus eine einzige Bauanleitung für MakeCode. Der Code Builder führt sie in der Serverwelt aus und baut die Burg an der gewählten Stelle nach.
+
+Im Forumsbeitrag [Native .mcstructure file import for Minecraft Education Dedicated Servers](https://edusupport.minecraft.net/hc/en-us/community/posts/57106930639252-Native-mcstructure-file-import-for-Minecraft-Education-Dedicated-Servers) schlägt code4future eine gemeinsame Bibliothek für Bauwerke auf dem Server vor. Lehrkräfte und Serveradministratoren mit den nötigen Rechten sollen einzelne Dateien direkt importieren und die Bauwerke per Strukturblock oder `/structure load` platzieren können. So ließe sich etwa die Burg hinzufügen, ohne die ganze Serverwelt auszutauschen.
+
+> **Arbeite mit einer Kopie der Ausgangswelt und sichere die Zielwelt vor dem Bau.** Auch Luft wird übertragen. Ein zu hoher Auswahlrahmen kann Gebäude über dem Bauplatz entfernen.
+
+## 1. Das Bauwerk mit einem Strukturblock exportieren
+
+### Den Bezugspunkt finden
+
+Stell dir den Grundriss wie ein Blatt mit sechs Feldern vor. Die Spalten heißen **links, Mitte, rechts**, die Reihen **oben und unten**. „Oben“ meint hier die obere Reihe auf dem Plan. Alle sechs Teile beginnen auf derselben Höhe.
+
+| Reihe | Links | Mitte | Rechts |
+| --- | --- | --- | --- |
+| Oben | `burg_lo.mcstructure` | `burg_mo.mcstructure` | `burg_ro.mcstructure` |
+| Unten | `burg_lu.mcstructure` | `burg_mu.mcstructure` | `burg_ru.mcstructure` |
+
+**Der Referenzblock ist dein Messpunkt.** Dafür verwendest du den Strukturblock selbst. Er bleibt bei allen sechs Exporten an derselben Stelle. Im Menü gibst du jeweils an, wie viele Blöcke von dort entfernt die Auswahl beginnen soll. Diesen Abstand nennt Minecraft **Versatz** oder **Offset**.
+
+- **X** und **Z** beschreiben die beiden Richtungen auf dem Boden. Im Beispiel wächst X von der unteren zur oberen Reihe und Z von links nach rechts.
+- **Y** ist die Höhe. Mit Y-Versatz `0` beginnt die Auswahl auf Höhe des Strukturblocks. Bei `-2` beginnt sie zwei Blöcke tiefer.
+- **Größe** bestimmt, wie viele Blöcke der Rahmen in jeder Richtung umfasst. Ein Versatz von `1` und eine Größe von `10` erfassen die Blöcke 1 bis 10. Das nächste Feld beginnt bei 11.
+
+### Den ersten Teil auswählen und speichern
+
+1. Lege auf deinem Rechner neben `mcstructure6.py` einen Ordner namens `structures` an. Hier sammelst du die sechs Dateien.
+2. Öffne die **lokale Kopie** im Kreativmodus. Aktiviere Cheats und die Koordinatenanzeige in den Welteinstellungen. Öffne mit **T** den Chat und gib `/give @s structure_block` ein.
+3. Suche die Ecke des Bauwerks mit den kleinsten X- und Z-Werten. Geh ein paar Schritte und beobachte, wie sich die angezeigten Zahlen ändern. Plane auch das Fundament der Burg ein.
+4. Setze den Strukturblock **einen Block vor diese Ecke in Richtung kleinerer X-Werte**. Lass Y und Z gleich. Liegt die erste gewünschte Ecke bei `100, 64, 200`, setzt du den Strukturblock bei `99, 64, 200`. So bleibt er außerhalb der Auswahl.
+5. Öffne ihn per Rechtsklick. Wähle **Speichern** (Save) und trage als Namen `burg_lu` ein. Stelle für das Beispiel die Größe auf **X = 10, Y = 6, Z = 10** und den Versatz auf **X = 1, Y = 0, Z = 0**.
+6. Prüfe den sichtbaren Rahmen. Er soll die erste Ecke, den Boden und die volle Höhe dieses Teils einschließen. Passe die Werte an dein Bauwerk an, bevor du exportierst.
+7. Klicke im Speichermodus auf **Exportieren** und speichere `burg_lu.mcstructure` im Ordner `structures`. Prüfe, ob die Datei dort liegt. Der Modus **3D-Export** erzeugt ein Modell im Format `.glb`, das der Konverter nicht lesen kann.
+
+### Die fünf übrigen Teile exportieren
+
+Die Beispielburg hat eine Grundfläche von **20 Blöcken in X-Richtung und 30 Blöcken in Z-Richtung**. Vom Fundament bis zu den Zinnen ist sie **6 Blöcke hoch**. Für dein Bauwerk wählst du die passenden Maße.
+
+Öffne nach jedem Export denselben Strukturblock. Ändere den Namen und den Versatz gemäß der nächsten Zeile, kontrolliere den Rahmen und exportiere erneut. Die Größe bleibt in diesem Beispiel immer `10, 6, 10`.
+
+| Name | Versatz X | Versatz Y | Versatz Z |
+| --- | ---: | ---: | ---: |
+| `burg_lu` | 1 | 0 | 0 |
+| `burg_mu` | 1 | 0 | 10 |
+| `burg_ru` | 1 | 0 | 20 |
+| `burg_lo` | 11 | 0 | 0 |
+| `burg_mo` | 11 | 0 | 10 |
+| `burg_ro` | 11 | 0 | 20 |
+
+**Für andere Bauwerke** ersetzt du `burg` in allen Namen durch denselben Namen, etwa `mein_haus`. Die Kürzel `om`, `or` und `ur` sind ebenfalls zulässig anstelle von `mo`, `ro` und `ru`. Verwende jede Lage genau einmal.
+
+Die Teile dürfen verschieden groß sein. Addiere für den nächsten Versatz die Größe des vorherigen Feldes in der jeweiligen Richtung. Die Rahmen sollen direkt aneinandergrenzen. Der Konverter liest die gespeicherten Weltkoordinaten aus den Dateien. Lücken bleiben erhalten, Überschneidungen führen zum Abbruch.
+
+**Wichtig für den späteren Bau** ist die erste ausgewählte Ecke von LU. Sie liegt im Beispiel bei `100, 64, 200`. Genau diese Ecke verschiebst du mit `--start`. Der Strukturblock bei `99, 64, 200` bleibt in der Ausgangswelt.
+
+[Weitere Informationen zum Strukturblock bei Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/documents/structures/introductiontostructureblocks)
+
+## 2. TypeScript erzeugen
+
+Du brauchst Python 3.10 oder neuer. Zusätzliche Pakete sind nicht nötig.
+
+Öffne PowerShell im Ordner mit `mcstructure6.py`. Prüfe zuerst die Python-Version und starte dann den Konverter.
+
+```powershell
+python --version
+python mcstructure6.py .\structures burg
+```
+
+Falls dein Python unter `py` oder `python3` erreichbar ist, ersetze `python` entsprechend. Nach erfolgreicher Prüfung findest du `burg-CodeBuilder.ts` im aktuellen Ordner. Der Konverter verändert die Originaldateien nicht.
+
+### An einer anderen Stelle bauen
+
+Ohne weitere Angaben baut das Skript an den ursprünglichen Koordinaten. Mit dem folgenden Aufruf verschiebst du die linke untere Teilstruktur (LU) an die Position X = 100, Y = 30, Z = −40. Alle übrigen Teile bewegen sich um denselben Abstand mit.
+
+```powershell
+python mcstructure6.py .\structures burg --start 100 30 -40 -o burg-versetzt.ts
+```
+
+Der Bezugspunkt ist die gespeicherte Ecke von LU. Sie kann unter der sichtbaren Bodenfläche liegen. Kontrolliere die Bauhöhe vor dem Start.
+
+## 3. In Minecraft Education bauen
+
+1. Öffne eine Kopie der Zielwelt mit den nötigen Baurechten. Sorge dafür, dass der gesamte Bauplatz geladen ist. Für große Projekte kannst du eine temporäre Ticking-Area verwenden. Das Skript richtet sie nicht selbst ein.
+2. Drücke **C**, öffne MakeCode und erstelle ein neues Projekt. Wechsle zu **JavaScript**.
+3. Öffne die erzeugte `.ts`-Datei in einem Texteditor. Kopiere den gesamten Inhalt in das JavaScript-Fenster und ersetze dort den Beispielcode.
+4. Kontrolliere `startX`, `startY` und `startZ` am Anfang des Skripts. Drücke den grünen Startknopf.
+5. Öffne mit **T** den Chat und gib einen der folgenden Befehle **ohne Schrägstrich** ein.
+
+| Ziel | Chatbefehl |
+| --- | --- |
+| Alle sechs Teile der Reihe nach bauen | `bauen_alle` |
+| Einen Teil bauen oder wiederholen | `bauen_lo`, `bauen_lu`, `bauen_mu`, `bauen_mo`, `bauen_ro`, `bauen_ru` |
+
+Für einen ersten Test kannst du mit `bauen_lu` beginnen. Wenn du danach `bauen_alle` eingibst, wird LU erneut gebaut.
+
+Im geöffneten Chat siehst du nach dem ersten und danach nach jeweils fünf Füllbefehlen den Fortschritt. Bei `burg_ru: 50/545 gesendet` wurden 50 von 545 Befehlen gesendet. Ein Befehl kann viele Blöcke verändern. **Warte auf „Fertig“**, bevor du die Blöcke prüfst. Kontrolliere anschließend die Übergänge zwischen den Teilen und besondere Blöcke. Entferne eine eigens eingerichtete Ticking-Area nach dem Test wieder.
+
+## Wenn etwas nicht klappt
+
+- **Fehlende oder doppelte Lage** – Prüfe die sechs Endungen. Verwende etwa `mo` oder `om` nur einmal für die obere Mitte.
+- **Überlappung** – Prüfe die exportierten Bereiche in der Ausgangswelt. Umbenennen verändert die gespeicherten Positionen nicht.
+- **Ausgabedatei existiert** – Wähle mit `-o` einen neuen Namen. Mit `--force` überschreibst du die bestehende Ausgabedatei.
+- **Belegte zweite Blockschicht** – Der Konverter stoppt, damit keine Daten unbemerkt verloren gehen. Mit `--nur-hauptschicht` lässt du diese Schicht bewusst weg. Dadurch kann etwa Wasser in einem Block fehlen.
+- **Ein Block fehlt trotz Fertigmeldung** – Prüfe die Fehlermeldungen im Chat. Weitere Materialien werden über Textbefehle gesetzt. Je nach Blockzustand kann Code Builder diese ablehnen. Auch Wasserfluss und Schwerkraft können das Ergebnis verändern.
+
+Tiere, andere Entities und Zusatzdaten wie Truheninhalte oder Schildtexte werden nicht übertragen.
+
+## Tests und Grenzen
+
+Der Konverter spielt die Füllbefehle vor dem Schreiben lokal nach und vergleicht jede Position mit den Eingabedaten. Die Prüfung umfasst weder die Spielphysik noch die Ausführung in Minecraft.
+
+Den automatisierten Test kannst du ohne Minecraft und ohne eigene Weltdateien aus diesem Ordner starten.
+
+```powershell
+python -m unittest -v
+```
+
+Für den Vergleich mit der früheren Vorlage `See-CodeBuilder.ts` haben wir die sechs Originaldateien des Sees erneut umgewandelt. Alle 4.575.552 Positionen und 3.242 Baubefehle blieben unverändert. Nur der Reparaturbefehl `see_barriere` enthält zwei zusätzliche Zeilen. Sie sperren weitere Bau- und Reparaturbefehle während der Reparatur und geben sie danach wieder frei.
+
+In Minecraft Education haben wir mit der früheren Version die sechs Abschnitte einzeln oder in Teilläufen gebaut und Wasser, Gras, Barriere, Seerosenblatt und Truhe stichprobenartig geprüft. Ein durchgehender Lauf mit `bauen_alle` und ein Spieltest der neuen Sperre stehen noch aus.
+
+Mit `--vergleich` kannst du die Ausgabe bytegenau gegen eine eigene Referenzdatei derselben Version prüfen. Bei der früheren See-Vorlage meldet der Vergleich wegen der neuen Sperre eine Abweichung. Die Weltdateien sind nicht im Repository enthalten.
+
+```powershell
+python mcstructure6.py .\structures burg -o vergleich.ts --vergleich .\burg-CodeBuilder.ts
+```
