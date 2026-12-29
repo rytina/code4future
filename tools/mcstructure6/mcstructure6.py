@@ -15,7 +15,7 @@ Der Selbsttest prüft die Geometrie vor Spielphysik und Befehlsausführung.
 """
 import argparse
 from array import array
-from itertools import permutations
+from itertools import permutations, product
 import json
 from math import prod
 from pathlib import Path
@@ -267,26 +267,44 @@ def individual_barriers(rows, dim, src):
                     yield [x, y, z, x, y, z, 16]
 
 
+def water_phase(row, base, index):
+    """Pro 8×8×8-Zelle frühere Wasserquader nach Material sammeln."""
+    axes = [range(row[k] // 8, row[k+3] // 8 + 1) for k in range(3)]
+    cells = [index.setdefault(pos, {}) for pos in product(*axes)]
+    material = row[6]
+    phase = base
+    seen = set()
+    for cell in cells:
+        for other, candidates in cell.items():
+            if other == material:
+                continue
+            for previous in candidates:
+                if previous in seen:
+                    continue
+                seen.add(previous)
+                if all(row[k] <= previous[k+3] and previous[k] <= row[k+3]
+                       for k in range(3)):
+                    phase = max(phase, previous[7] + 1)
+    entry = (*row, phase)
+    for cell in cells:
+        cell.setdefault(material, []).append(entry)
+    return phase
+
+
 def phases(rows,dim,src,offset):
     # Gleiche Füllungen dürfen sich überlappen. Unterschiedliche Wasserzustände
     # erhalten bei Überschneidung eine feste Reihenfolge.
     last = None
     level = -1
-    group = []
     out = []
     for r in individual_barriers(rows, dim, src):
         m = r[6]
         key = 4 if m in WATER else m
         if key!=last:
             base = level+1
-            group = []
+            water_index = {}
             last = key
-        phase = base
-        if key==4:
-            for q in group:
-                if q[6]!=m and all(r[k]<=q[k+3] and q[k]<=r[k+3] for k in range(3)):
-                    phase = max(phase,q[7]+1)
-            group.append(r+[phase])
+        phase = water_phase(r, base, water_index) if key == 4 else base
         level = max(level,phase)
         out.append(r+[phase])
     out.sort(key=lambda r:r[7])
@@ -503,10 +521,12 @@ player.onChat("bauen_alle", function () {
 BARRIER_TS = '''
 player.onChat("@NAME@_barriere", function () {
     if (aktiv) return
+    aktiv = true
     for (let r of DATEN_MU) {
         if (r[6] == 16) fuelleZeile(r)
     }
     player.say("Barriere gesendet")
+    aktiv = false
 })
 '''
 

@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from mcstructure6 import water_phase
+
 
 def integer(value):
     return struct.pack("<i", value)
@@ -74,6 +76,7 @@ class ConverterTest(unittest.TestCase):
                              [[x, 0, 3, x, 0, 3, 3], [x, 0, 0, x, 0, 1, 25]])
 
     def test_adjacent_barriers_in_build_and_repair(self):
+        (self.folder / "mein_haus_MU.mcstructure").write_bytes(structure(2, material="minecraft:barrier"))
         self.ur.write_bytes(structure(5, material="minecraft:barrier"))
         result = self.convert()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -85,6 +88,23 @@ class ConverterTest(unittest.TestCase):
         repair = code.split('player.onChat("mein_haus_barriere"')[1]
         self.assertIn("for (let r of DATEN_RU)", repair)
         self.assertIn("if (r[6] == 16) fuelleZeile(r)", repair)
+        self.assertLess(repair.index("if (aktiv) return"), repair.index("aktiv = true"))
+        self.assertLess(repair.index("aktiv = true"), repair.index("for ("))
+        self.assertGreater(repair.index("aktiv = false"), repair.rindex("fuelleZeile(r)"))
+        self.assertEqual(repair.count("aktiv = false"), 1)
+        self.assertEqual(repair.count("fuelleZeile(r)"), 2)
+
+    def test_water_phases_across_cells(self):
+        index = {}
+        rows = [
+            [0, 0, 0, 8, 8, 8, 4],
+            [8, 8, 8, 9, 9, 9, 4],   # gleicher Zustand
+            [10, 8, 8, 12, 9, 9, 5],  # gleiche Zelle, kein Schnitt
+            [8, 8, 8, 12, 9, 9, 5],   # gemeinsame Ecke
+            [0, 0, 0, 12, 9, 9, 6],   # späteste Abhängigkeit zählt
+            [24, 0, 0, 24, 0, 0, 6],
+        ]
+        self.assertEqual([water_phase(r, 3, index) for r in rows], [3, 3, 3, 4, 5, 3])
 
     def test_missing_part(self):
         self.ur.unlink()
