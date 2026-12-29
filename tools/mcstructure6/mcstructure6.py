@@ -250,6 +250,23 @@ def optimize(dim,src,extras):
     return result
 
 
+def individual_barriers(rows, dim, src):
+    """Bau und Reparatur setzen jede Barriere mit genau einem setblock."""
+    emitted = False
+    for row in rows:
+        if row[6] != 16:
+            yield row
+        elif not emitted:
+            # Optimierte Quader können später übermalte Positionen enthalten.
+            # Für die separate Reparatur nur echte Barrieren übernehmen.
+            emitted = True
+            for index, material in enumerate(src):
+                if material == 16:
+                    xy, z = divmod(index, dim[2])
+                    x, y = divmod(xy, dim[1])
+                    yield [x, y, z, x, y, z, 16]
+
+
 def phases(rows,dim,src,offset):
     # Gleiche Füllungen dürfen sich überlappen. Unterschiedliche Wasserzustände
     # erhalten bei Überschneidung eine feste Reihenfolge.
@@ -257,7 +274,7 @@ def phases(rows,dim,src,offset):
     level = -1
     group = []
     out = []
-    for r in rows:
+    for r in individual_barriers(rows, dim, src):
         m = r[6]
         key = 4 if m in WATER else m
         if key!=last:

@@ -1,24 +1,68 @@
 # Sechs Minecraft-Strukturen mit MakeCode nachbauen
 
-Mit [mcstructure6.py](mcstructure6.py) kannst du ein großes Bauwerk in eine andere Minecraft-Education-Welt übertragen. Python liest sechs `.mcstructure`-Dateien und erzeugt eine einzige TypeScript-Datei. In der Zielwelt baut der Code Builder daraus das ganze Bauwerk oder einzelne Abschnitte. Du brauchst kein Verhaltenspaket.
+## Warum gibt es diesen Konverter?
 
-> **Sichere die Zielwelt vor dem ersten Bau.** Der Code überschreibt vorhandene Blöcke. Auch mitgespeicherte Luft kann Gebäude über dem Bauplatz entfernen. Beim See reicht der gespeicherte Bereich bis Y = 277.
+Deine Klasse hat in einer lokalen Welt einen See gebaut. Jetzt möchte sie auf dem gemeinsamen Minecraft Education Dedicated Server ein Bootsrennen veranstalten. In unserer Serverwelt können wir die gespeicherten `.mcstructure`-Dateien nicht direkt über den Strukturblock importieren.
 
-## 1. Dateien vorbereiten
+Mit diesem Werkzeug kannst du das Bauwerk trotzdem mitnehmen. Du exportierst es in der lokalen Welt in sechs Teilen. [Der Python-Konverter](mcstructure6.py) macht daraus eine einzige Bauanleitung für MakeCode. In der Serverwelt führt der Code Builder diese Anleitung aus und setzt die Blöcke wieder zusammen. Ein Verhaltenspaket brauchst du dafür nicht.
 
-Du brauchst Python 3.10 oder neuer. Zusätzliche Pakete sind nicht nötig. Für das Beispiel legst du neben `mcstructure6.py` einen Ordner namens `structures` an. Kopiere die sechs zusammengehörigen Exporte dort hinein.
+[Hintergrund zum Dateiimport auf Dedicated Servern im Minecraft-Education-Forum](https://edusupport.minecraft.net/hc/en-us/community/posts/57106930639252-Native-mcstructure-file-import-for-Minecraft-Education-Dedicated-Servers)
 
-| Abschnitt | Oben | Unten |
-| --- | --- | --- |
-| Links | `see_lo.mcstructure` | `see_lu.mcstructure` |
-| Mitte | `see_mo.mcstructure` | `see_mu.mcstructure` |
-| Rechts | `see_ro.mcstructure` | `see_ru.mcstructure` |
+> **Arbeite mit einer Kopie der Ausgangswelt und sichere die Zielwelt vor dem Bau.** Auch Luft wird übertragen. Ein zu hoher Auswahlrahmen kann Gebäude über dem Bauplatz entfernen. Beim ursprünglichen See reichte er bis Y = 277.
 
-Ersetze `see` bei allen sechs Dateien durch denselben Namen, zum Beispiel `mein_haus`. Die Kürzel `om`, `or` und `ur` funktionieren ebenfalls anstelle von `mo`, `ro` und `ru`.
+## 1. Das Bauwerk mit einem Strukturblock exportieren
 
-Die Positionen stammen aus den in den Dateien gespeicherten Weltkoordinaten. Exportiere die Teile deshalb an ihren ursprünglichen Positionen und ohne Überschneidungen. Die Teile dürfen unterschiedlich groß sein. Lücken zwischen ihnen bleiben erhalten.
+### Den Bezugspunkt finden
+
+Stell dir den Grundriss wie ein Blatt mit sechs Feldern vor. Die Spalten heißen **links, Mitte, rechts**, die Reihen **oben und unten**. „Oben“ meint hier die obere Reihe auf dem Plan. Alle sechs Teile beginnen auf derselben Höhe.
+
+| Reihe | Links | Mitte | Rechts |
+| --- | --- | --- | --- |
+| Oben | `see_lo.mcstructure` | `see_mo.mcstructure` | `see_ro.mcstructure` |
+| Unten | `see_lu.mcstructure` | `see_mu.mcstructure` | `see_ru.mcstructure` |
+
+**Der Referenzblock ist dein Messpunkt.** Dafür verwendest du den Strukturblock selbst. Er bleibt bei allen sechs Exporten an derselben Stelle. Im Menü gibst du jeweils an, wie viele Blöcke von dort entfernt die Auswahl beginnen soll. Diesen Abstand nennt Minecraft **Versatz** oder **Offset**.
+
+- **X** und **Z** beschreiben die beiden Richtungen auf dem Boden. Im Beispiel wächst X von der unteren zur oberen Reihe und Z von links nach rechts.
+- **Y** ist die Höhe. Mit Y-Versatz `0` beginnt die Auswahl auf Höhe des Strukturblocks. Bei `-2` beginnt sie zwei Blöcke tiefer.
+- **Größe** bestimmt, wie viele Blöcke der Rahmen in jeder Richtung umfasst. Ein Versatz von `1` und eine Größe von `10` erfassen die Blöcke 1 bis 10. Das nächste Feld beginnt bei 11.
+
+### Den ersten Teil auswählen und speichern
+
+1. Lege auf deinem Rechner neben `mcstructure6.py` einen Ordner namens `structures` an. Hier sammelst du die sechs Dateien.
+2. Öffne die **lokale Kopie** im Kreativmodus. Aktiviere Cheats und die Koordinatenanzeige in den Welteinstellungen. Öffne mit **T** den Chat und gib `/give @s structure_block` ein.
+3. Suche die Ecke des Bauwerks mit den kleinsten X- und Z-Werten. Geh ein paar Schritte und beobachte, wie sich die angezeigten Zahlen ändern. Plane auch das Fundament oder den Seegrund ein.
+4. Setze den Strukturblock **einen Block vor diese Ecke in Richtung kleinerer X-Werte**. Lass Y und Z gleich. Liegt die erste gewünschte Ecke bei `100, 64, 200`, setzt du den Strukturblock bei `99, 64, 200`. So bleibt er außerhalb der Auswahl.
+5. Öffne ihn per Rechtsklick. Wähle **Speichern** (Save) und trage als Namen `see_lu` ein. Stelle für das Beispiel die Größe auf **X = 10, Y = 6, Z = 10** und den Versatz auf **X = 1, Y = 0, Z = 0**.
+6. Prüfe den sichtbaren Rahmen. Er soll die erste Ecke, den Boden und die volle Höhe dieses Teils einschließen. Passe die Werte an dein Bauwerk an, bevor du exportierst.
+7. Klicke im Speichermodus auf **Exportieren** und speichere `see_lu.mcstructure` im Ordner `structures`. Prüfe, ob die Datei dort liegt. Der Modus **3D-Export** erzeugt ein Modell im Format `.glb`, das der Konverter nicht lesen kann.
+
+### Die fünf übrigen Teile exportieren
+
+Das Rechenbeispiel umfasst insgesamt **20 Blöcke in X-Richtung, 6 in der Höhe und 30 in Z-Richtung**. Es dient zum Ausprobieren. Für dein Bauwerk wählst du die passenden Maße.
+
+Öffne nach jedem Export denselben Strukturblock. Ändere den Namen und den Versatz gemäß der nächsten Zeile, kontrolliere den Rahmen und exportiere erneut. Die Größe bleibt in diesem Beispiel immer `10, 6, 10`.
+
+| Name | Versatz X | Versatz Y | Versatz Z |
+| --- | ---: | ---: | ---: |
+| `see_lu` | 1 | 0 | 0 |
+| `see_mu` | 1 | 0 | 10 |
+| `see_ru` | 1 | 0 | 20 |
+| `see_lo` | 11 | 0 | 0 |
+| `see_mo` | 11 | 0 | 10 |
+| `see_ro` | 11 | 0 | 20 |
+
+**Für andere Bauwerke** ersetzt du `see` in allen Namen durch denselben Namen, etwa `mein_haus`. Die Kürzel `om`, `or` und `ur` sind ebenfalls zulässig anstelle von `mo`, `ro` und `ru`. Verwende jede Lage genau einmal.
+
+Die Teile dürfen verschieden groß sein. Addiere für den nächsten Versatz die Größe des vorherigen Feldes in der jeweiligen Richtung. Die Rahmen sollen direkt aneinandergrenzen. Der Konverter liest die gespeicherten Weltkoordinaten aus den Dateien. Lücken bleiben erhalten, Überschneidungen führen zum Abbruch.
+
+**Wichtig für den späteren Bau** ist die erste ausgewählte Ecke von LU. Sie liegt im Beispiel bei `100, 64, 200`. Genau diese Ecke verschiebst du mit `--start`. Der Strukturblock bei `99, 64, 200` bleibt in der Ausgangswelt.
+
+[Weitere Informationen zum Strukturblock bei Microsoft Learn](https://learn.microsoft.com/en-us/minecraft/creator/documents/structures/introductiontostructureblocks)
 
 ## 2. TypeScript erzeugen
+
+Du brauchst Python 3.10 oder neuer. Zusätzliche Pakete sind nicht nötig.
 
 Öffne PowerShell im Ordner mit `mcstructure6.py`. Prüfe zuerst die Python-Version und starte dann den Konverter.
 
