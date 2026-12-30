@@ -120,6 +120,7 @@ Im geöffneten Chat siehst du nach dem ersten und danach nach jeweils fünf Fül
 - **Überlappung** – Prüfe die exportierten Bereiche in der Ausgangswelt. Umbenennen verändert die gespeicherten Positionen nicht.
 - **Ausgabedatei existiert** – Wähle mit `-o` einen neuen Namen. Mit `--force` überschreibst du die bestehende Ausgabedatei.
 - **Belegte zweite Blockschicht** – Der Konverter stoppt, damit keine Daten unbemerkt verloren gehen. Mit `--nur-hauptschicht` lässt du diese Schicht bewusst weg. Dadurch kann etwa Wasser in einem Block fehlen.
+- **Syntaxfehler „Unerwartetes =“ bei Mauern oder anderen Blockzuständen** - Code Builder kann die ältere Bedrock-Befehlssyntax erwarten, z.B. `minecraft:stone_brick_wall ["wall_post_bit":true]`. Der Konverter verwendet standardmäßig Doppelpunkte. Falls die Zielumgebung stattdessen die neuere Syntax mit Gleichheitszeichen verlangt, erzeuge die Datei mit `--block-state-separator equals` neu. Die Zustandswerte bleiben in beiden Fällen erhalten. Ein erfolgreich gesendeter Befehl ist noch keine Bestätigung der Platzierung.
 - **Ein Block fehlt trotz Fertigmeldung** – Prüfe die Fehlermeldungen im Chat. Weitere Materialien werden über Textbefehle gesetzt. Je nach Blockzustand kann Code Builder diese ablehnen. Auch Wasserfluss und Schwerkraft können das Ergebnis verändern.
 
 Tiere, andere Entities und Zusatzdaten wie Truheninhalte oder Schildtexte werden nicht übertragen.
@@ -139,7 +140,7 @@ python -m unittest -v
 
 Mit Node.js 24 zusätzlich zu Python führt `python -m unittest -v` die erzeugten TypeScript-Skripte in einem kleinen MakeCode-Weltmodell aus. Ohne eine geeignete Node.js-Version werden diese Modelltests ausdrücklich als übersprungen gemeldet. Die eigentliche Konvertierung benötigt weiterhin nur Python.
 
-Das Modell füllt die Zielumgebung mit Kontrollblöcken und prüft jeden Schreibzugriff von `blocks.fill`, den Text-Füllbefehlen und `setblock`. Es prüft Einzelbau, Gesamtbau, Wiederholung, Barriere-Reparatur, explizite Luft gegenüber nicht exportierten Blöcken bzw. Struktur-Lücken sowie verschobene Koordinaten (auch ohne LU). Minecraft-Physik, echte Hintergrundaufgaben und Serverantworten werden nicht simuliert.
+Das Modell füllt die Zielumgebung mit Kontrollblöcken und prüft jeden Schreibzugriff von `blocks.fill`, den Text-Füllbefehlen und `setblock`. Es prüft Einzelbau, Gesamtbau, Wiederholung, Barriere-Reparatur, explizite Luft gegenüber nicht exportierten Blöcken bzw. Struktur-Lücken sowie verschobene Koordinaten (auch ohne LU). Blockzustände in Textbefehlen werden im Modell mit der älteren Doppelpunkt-Grammatik geprüft; ein Gleichheitszeichen wird dabei abgelehnt. Minecraft-Physik, echte Hintergrundaufgaben und Serverantworten werden nicht simuliert.
 
 ### Spieltest auf einem Dedicated Server (noch offen)
 
@@ -151,5 +152,7 @@ Führe den folgenden Test ausschließlich in einer gesicherten, separaten Testwe
 4. Lade den Code in MakeCode und führe zuerst `bauen_mu` aus. Warte auf die Fertigmeldung und prüfe: Nur MU enthält die erwarteten Änderungen; gespeicherte Luft ersetzt Kontrollblöcke innerhalb MU, LU/RU und die ausgelassenen Bereiche bleiben unverändert.
 5. Führe `bauen_alle` aus. Nach der Fertigmeldung (3/3) und nach vollständiger Verarbeitung der Befehle im Spiel müssen LU, MU und RU am verschobenen Zielort liegen; alle Kontrollblöcke außerhalb dieser Bereiche bleiben unverändert. Kontrolliere die ursprünglichen Abstände. Falls Barrieren enthalten sind, teste den Reparaturbefehl nach gezielter Entfernung einzelner Barrieren in der Testwelt.
 6. Wiederhole mit nur MO und RU und einem neuen `--start`. Prüfe, dass der Konverter MO als Bezugspunkt meldet und RU im ursprünglichen relativen Abstand baut.
+
+7. Exportiere einen Abschnitt mit einer Steinziegelmauer (unterschiedliche Verbindungen und Pfosten). Baue ihn mit der Standardoption, kontrolliere die Chatmeldungen und die tatsächlichen Mauerblöcke. Der gemeldete Fehler mit `=` ist Anlass für diese Prüfung; die Annahme der Doppelpunkt-Grammatik im realen Code Builder muss noch bestätigt werden.
 
 Erst nach diesen Prüfungen in Minecraft kann der reale Server-Spieltest als bestanden gelten.

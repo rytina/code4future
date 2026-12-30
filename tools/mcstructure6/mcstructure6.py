@@ -11,7 +11,9 @@ wenn LU fehlt, den ersten vorhandenen Teil in der Reihenfolge LO LU MU MO RO RU.
 Auch gespeicherte Luft wird gebaut, daher Backup nutzen.
 Keine Entities, Inventare oder Block-Entity-Daten. Zweite Schicht nur mit
 --nur-hauptschicht ignorieren. Unbekannte Materialien werden per fill mit
-Blocknamen und Zuständen ausgegeben. Im Zielspiel auf Unterstützung prüfen.
+Blocknamen und Zuständen ausgegeben. Code Builder verwendet standardmäßig
+Doppelpunkte; --block-state-separator equals wählt die neuere Befehlssyntax.
+Im Zielspiel auf Unterstützung prüfen.
 Der Selbsttest prüft die Geometrie vor Spielphysik und Befehlsausführung.
 """
 import argparse
@@ -455,7 +457,9 @@ def crlf(s):
     return s.replace("\n","\r\n")
 
 
-def render(name,parts,origin,start,top,extras):
+def render(name,parts,origin,start,top,extras,block_state_separator="colon"):
+    # player.execute in Minecraft Education kann die ältere Bedrock-Syntax erwarten.
+    separator = {"colon": ":", "equals": "="}[block_state_separator]
     names = ", ".join(name+"_"+k for k in parts)
     reference = "lu" if "lu" in parts else next(iter(parts))
     source_label = f"den {len(parts)} .mcstructure-Dateien" if len(parts) != 1 else "der .mcstructure-Datei"
@@ -485,9 +489,9 @@ let aktiv = false
         for name_id,states in extras:
             spec = name_id
             if states:
-                spec += " ["+",".join(json.dumps(k)+"="+json.dumps(v) for k,v in states)+"]"
+                spec += " ["+",".join(json.dumps(k)+separator+json.dumps(v) for k,v in states)+"]"
             specs.append(spec)
-        out += "// Zusätzliche Blocknamen und Zustände in Minecraft Education prüfen.\n"
+        out += f"// Zusätzliche Blocknamen und Zustände in Minecraft Education prüfen (Trennzeichen {separator}).\n"
         out += "const extra: string[] = "+json.dumps(specs,indent=4)+"\n\n"
         native = native.replace("    blocks.fill(",'''    if (r[6] >= 25) {
         player.execute("fill " + (startX+r[0]) + " " + (startY+r[1]) + " " + (startZ+r[2]) + " " + (startX+r[3]) + " " + (startY+r[4]) + " " + (startZ+r[5]) + " " + extra[r[6]-25])
@@ -550,11 +554,12 @@ def convert(args):
         parts[k] = phases(optimize(dim,src,extras),dim,src,offset)
         total += len(src)
         print(f"{k.upper()}: {len(parts[k])} Befehle, {len(src)} Positionen geprüft",flush=True)
-    data = render(name,parts,origin,start,top,extras)
+    data = render(name,parts,origin,start,top,extras,args.block_state_separator)
     if extras:
         print(f"Hinweis: {len(extras)} weitere Materialien über fill. Im Spiel prüfen.")
         if any(states for _,states in extras):
-            print("WARNUNG: Blockzustände im Textbefehl können in Code Builder Syntaxfehler auslösen.")
+            print(f"Hinweis: Blockzustände verwenden {args.block_state_separator}. "
+                  "Unterstützung in Code Builder prüfen; bei Syntaxfehlern --block-state-separator wechseln.")
     with dest.open("wb" if args.force else "xb") as f:
         f.write(data)
     print(f"{dest.resolve()} | {sum(map(len,parts.values()))} Befehle | {total} Positionen")
@@ -567,6 +572,8 @@ if __name__ == "__main__":
     cli.add_argument("name",nargs="?",help="gemeinsamer Dateiname ohne Lage und Endung")
     cli.add_argument("-o","--output",type=Path,help="Zielpfad .ts")
     cli.add_argument("--start",type=int,nargs=3,metavar=("X","Y","Z"),help="neuer Ursprung des Bezugspunkts (LU oder erster vorhandener Teil)")
+    cli.add_argument("--block-state-separator",choices=("colon","equals"),default="colon",
+                     help="Trennzeichen in Blockzuständen: colon (Code Builder, Standard) oder equals (neuere Bedrock-Syntax)")
     cli.add_argument("--force",action="store_true",help="vorhandene Zieldatei überschreiben")
     cli.add_argument("--nur-hauptschicht",action="store_true",help="zweite Blockschicht bewusst verwerfen")
     try:

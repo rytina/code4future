@@ -30,11 +30,21 @@ def integers(values):
     return b"\x03" + integer(len(values)) + b"".join(map(integer, values))
 
 
-def structure(x, second=-1, material="minecraft:glass", y=12, z=-20):
+def structure(x, second=-1, material="minecraft:glass", y=12, z=-20, states=None):
     """Vier Positionen mit zwei gleichen Blöcken, einer Lücke und Luft."""
+    def state_tag(key, value):
+        if isinstance(value, bool):
+            return tag(1, key, bytes([value]))
+        if isinstance(value, int):
+            return tag(3, key, integer(value))
+        return tag(8, key, string(value))
+
     palette = b"".join(
-        tag(8, "name", string(name)) + tag(10, "states", b"\0") + b"\0"
-        for name in (material, "minecraft:air")
+        tag(8, "name", string(name)) + tag(10, "states", encoded_states + b"\0") + b"\0"
+        for name, encoded_states in (
+            (material, b"".join(state_tag(k, v) for k, v in (states or {}).items())),
+            ("minecraft:air", b""),
+        )
     )
     blocks = tag(9, "block_palette", b"\x0a" + integer(2) + palette)
     layers = b"\x09" + integer(2) + integers([0, 0, -1, 1]) + integers([second] * 4)
@@ -76,6 +86,24 @@ class ConverterTest(unittest.TestCase):
             rows = json.loads(section.split("\n\n")[0])
             self.assertEqual([r[:7] for r in rows],
                              [[x, 0, 3, x, 0, 3, 3], [x, 0, 0, x, 0, 1, 25]])
+
+    def test_block_state_separators(self):
+        self.keep_parts("LU")
+        (self.folder / "mein_haus_LU.mcstructure").write_bytes(
+            structure(1, material="minecraft:stone_brick_wall", states={
+                "wall_connection_type_north": "tall", "wall_post_bit": True,
+            }))
+        for args, expected in (
+            ((), 'minecraft:stone_brick_wall ["wall_connection_type_north":"tall","wall_post_bit":true]'),
+            (("--block-state-separator", "equals"),
+             'minecraft:stone_brick_wall ["wall_connection_type_north"="tall","wall_post_bit"=true]'),
+        ):
+            with self.subTest(args=args):
+                result = self.convert("--force", *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                code = self.output.read_text(encoding="utf-8")
+                palette = json.loads(code.split("const extra: string[] = ", 1)[1].split("\n\n", 1)[0])
+                self.assertEqual(palette, [expected])
 
     def test_adjacent_barriers_in_build_and_repair(self):
         (self.folder / "mein_haus_MU.mcstructure").write_bytes(structure(2, material="minecraft:barrier"))
@@ -235,12 +263,13 @@ class MakeCodeRuntimeTest(unittest.TestCase):
         ).returncode != 0:
             raise unittest.SkipTest("MakeCode-Modell benötigt Node.js mit stripTypeScriptTypes (z.B. Node.js 24)")
 
-    def execute_fixture(self, exports, target, expected):
+    def execute_fixture(self, exports, target, expected, states_by_part=None):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             for part, ((x, y, z), material) in exports.items():
                 (folder / f"bridge_{part}.mcstructure").write_bytes(
-                    structure(x, material=material, y=y, z=z))
+                    structure(x, material=material, y=y, z=z,
+                              states=(states_by_part or {}).get(part)))
             args = [sys.executable, "-X", "utf8",
                     str(Path(__file__).with_name("mcstructure6.py").resolve()),
                     ".", "bridge"]
@@ -289,4 +318,19 @@ class MakeCodeRuntimeTest(unittest.TestCase):
             {"lo": ((8, 15, -20), "minecraft:glass")},
             None,
             {"lo": ((8, 15, -20), "minecraft:glass")},
+        )
+
+    def test_bridge_wall_and_stair_states_in_legacy_commands(self):
+        self.execute_fixture(
+            {"lu": ((10, 12, 20), "minecraft:stone_brick_wall"),
+             "mu": ((10, 12, 26), "minecraft:oak_stairs")},
+            (100, 30, -40),
+            {"lu": ((100, 30, -40),
+                    'minecraft:stone_brick_wall ["wall_connection_type_north":"tall","wall_post_bit":false]'),
+             "mu": ((100, 30, -34),
+                    'minecraft:oak_stairs ["upside_down_bit":true,"weirdo_direction":2]')},
+            states_by_part={
+                "lu": {"wall_connection_type_north": "tall", "wall_post_bit": False},
+                "mu": {"upside_down_bit": True, "weirdo_direction": 2},
+            },
         )
