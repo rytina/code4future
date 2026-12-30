@@ -80,8 +80,19 @@ const context = vm.createContext({
             const words = command.split(" ");
             if (words[0] === "setblock" && words.length === 5) {
                 setBlock(words.slice(1, 4).map(Number), words[4]);
-            } else if (words[0] === "fill" && words.length === 8) {
-                fill(words[7], words.slice(1, 4).map(Number), words.slice(4, 7).map(Number));
+            } else if (words[0] === "fill" && words.length >= 8) {
+                const spec = words.slice(7).join(" ");
+                const match = /^([\w.-]+:[\w./-]+)(?: (\[.*\]))?$/.exec(spec);
+                assert.ok(match, "Ungültige Blockangabe: " + spec);
+                if (match[2]) {
+                    // Ältere Befehlsgrammatik: JSON-artige Zustände mit Doppelpunkt.
+                    // "=" statt ":" muss wie in Code Builder abgelehnt werden.
+                    const states = JSON.parse("{" + match[2].slice(1, -1) + "}");
+                    for (const value of Object.values(states))
+                        assert.ok(typeof value === "string" || typeof value === "boolean"
+                            || Number.isInteger(value), "Ungültiger Blockzustand");
+                }
+                fill(spec, words.slice(1, 4).map(Number), words.slice(4, 7).map(Number));
             } else {
                 assert.fail("Nicht modellierter Befehl: " + command);
             }
