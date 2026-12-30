@@ -4,7 +4,7 @@
 
 Bei code4future möchten wir Bauwerke der Kinder in weiteren Projekten wiederverwenden. Stell dir vor, deine Gruppe hat in einer lokalen Welt eine Burg gebaut. Für eine gemeinsame Schatzsuche wollt ihr die Burg auf euren gemeinsamen Minecraft Education Dedicated Server übertragen und alle anderen Bauwerke in der Serverwelt behalten.
 
-Innerhalb derselben Welt kannst du Strukturen speichern und wieder laden. Wie aber kommt die Burg aus einer anderen Welt auf den Server? Für den direkten Import einzelner `.mcstructure`-Dateien ohne Verhaltenspaket haben wir bisher keine dokumentierte Anleitung für Minecraft Education Dedicated Server gefunden.
+Innerhalb derselben Welt kannst du Strukturen speichern und wieder laden. Wie aber kommt die Burg aus einer anderen Welt auf den Server? Für den direkten Import einzelner `.mcstructure`-Dateien haben wir bisher keine dokumentierte Anleitung für Minecraft Education Dedicated Server gefunden.
 
 Deshalb haben wir den [Python-Konverter](mcstructure6.py) entwickelt. Du exportierst die Burg in sechs Teilen. Der Konverter erstellt daraus eine einzige Bauanleitung für MakeCode. Der Code Builder führt sie in der Serverwelt aus und baut die Burg an der gewählten Stelle nach.
 
@@ -126,8 +126,4 @@ Für den Vergleich mit der früheren Vorlage `See-CodeBuilder.ts` haben wir die 
 
 In Minecraft Education haben wir mit der früheren Version die sechs Abschnitte einzeln oder in Teilläufen gebaut und Wasser, Gras, Barriere, Seerosenblatt und Truhe stichprobenartig geprüft. Ein durchgehender Lauf mit `bauen_alle` und ein Spieltest der neuen Sperre stehen noch aus.
 
-Mit `--vergleich` kannst du die Ausgabe bytegenau gegen eine eigene Referenzdatei derselben Version prüfen. Bei der früheren See-Vorlage meldet der Vergleich wegen der neuen Sperre eine Abweichung. Die Weltdateien sind nicht im Repository enthalten.
-
-```powershell
-python mcstructure6.py .\structures burg -o vergleich.ts --vergleich .\burg-CodeBuilder.ts
-```
+Die Weltdateien sind nicht im Repository enthalten.
