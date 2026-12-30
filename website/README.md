@@ -5,6 +5,7 @@ Statische Website ohne Build und ohne externe Schriftanfragen. Das Redstone-Rast
 ## Aufbau
 - `index.html`: Texte, Mitmachen-Link und sechs aufklappbare Lernmodule
 - `assets/style.css`: Farben, Kachelraster, Typografie und Bildschirmgrößen
+- `assets/workshop-*.webp`: optimierte, anonymisierte Originalfotos aus der Programmierwerkstatt
 - `assets/languages.js`: Übersetzungen und Sprachwechsel für die Startseite
 - `assets/*.svg`: zwei von ChatGPT erstellte SVG-Grafiken (Redstone-Raster und Block)
 - `assets/silkscreen-*`: lokal eingebundene Schrift und Lizenz

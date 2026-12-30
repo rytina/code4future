@@ -131,3 +131,10 @@ footer div{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
 .privacy-notice h2{font-size:clamp(1.1rem,3vw,1.5rem);margin:1.55rem 0 .45rem;text-wrap:pretty}
 .privacy-notice p+p,.privacy-notice address+p{margin-top:.65rem}
 .privacy-notice p,.privacy-notice address{max-width:76ch}
+
+/* Einblicke: ein grosses Leitbild und zwei Bilder in einem responsiven Raster. */
+.workshop{margin-top:1.5rem;padding:clamp(1.15rem,3vw,2rem)}
+.workshop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.workshop-grid img{display:block;width:100%;height:auto;min-width:0;background:#101116;border:1px solid var(--line);object-fit:contain;aspect-ratio:4/3}
+.workshop-grid .workshop-lead{grid-column:1/-1}
+@media(max-width:640px){.workshop{margin-top:1rem}.workshop-grid{grid-template-columns:minmax(0,1fr)}.workshop-grid img{aspect-ratio:auto}}
