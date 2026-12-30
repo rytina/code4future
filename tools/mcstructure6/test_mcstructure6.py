@@ -4,6 +4,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 import struct
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,7 +30,7 @@ def integers(values):
     return b"\x03" + integer(len(values)) + b"".join(map(integer, values))
 
 
-def structure(x, second=-1, material="minecraft:glass"):
+def structure(x, second=-1, material="minecraft:glass", y=12, z=-20):
     """Vier Positionen mit zwei gleichen Blöcken, einer Lücke und Luft."""
     palette = b"".join(
         tag(8, "name", string(name)) + tag(10, "states", b"\0") + b"\0"
@@ -40,7 +41,7 @@ def structure(x, second=-1, material="minecraft:glass"):
     body = tag(9, "block_indices", layers)
     body += tag(10, "palette", tag(10, "default", blocks + b"\0") + b"\0")
     root = tag(9, "size", integers([1, 1, 4]))
-    root += tag(9, "structure_world_origin", integers([x, 12, -20]))
+    root += tag(9, "structure_world_origin", integers([x, y, z]))
     return tag(10, "", root + tag(10, "structure", body + b"\0") + b"\0")
 
 
@@ -220,3 +221,72 @@ class ConverterTest(unittest.TestCase):
         self.output.write_bytes(b"original")
         self.assertNotEqual(self.convert().returncode, 0)
         self.assertEqual(self.output.read_bytes(), b"original")
+
+
+class MakeCodeRuntimeTest(unittest.TestCase):
+    """Generierten Code in einem deterministischen MakeCode-Modell ausführen."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.node = shutil.which("node")
+        if not cls.node or subprocess.run(
+            [cls.node, "-e", "if (typeof require('node:module').stripTypeScriptTypes !== 'function') process.exit(1)"],
+            capture_output=True
+        ).returncode != 0:
+            raise unittest.SkipTest("MakeCode-Modell benötigt Node.js mit stripTypeScriptTypes (z.B. Node.js 24)")
+
+    def execute_fixture(self, exports, target, expected):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for part, ((x, y, z), material) in exports.items():
+                (folder / f"bridge_{part}.mcstructure").write_bytes(
+                    structure(x, material=material, y=y, z=z))
+            args = [sys.executable, "-X", "utf8",
+                    str(Path(__file__).with_name("mcstructure6.py").resolve()),
+                    ".", "bridge"]
+            if target:
+                args.extend(["--start", *map(str, target)])
+            conversion = subprocess.run(args, cwd=folder, capture_output=True,
+                                        encoding="utf-8", timeout=10)
+            self.assertEqual(conversion.returncode, 0, conversion.stderr)
+            # Erwartete absolute Koordinaten unabhängig von den generierten Daten festlegen.
+            scenario = {"name": "bridge", "parts": {
+                part: {"origin": origin, "material": material}
+                for part, (origin, material) in expected.items()
+            }}
+            config = folder / "scenario.json"
+            config.write_text(json.dumps(scenario), encoding="utf-8")
+            execution = subprocess.run(
+                [self.node, str(Path(__file__).with_name("makecode_test_runtime.cjs").resolve()),
+                 str(folder / "bridge-CodeBuilder.ts"), str(config)],
+                cwd=folder, capture_output=True, encoding="utf-8", timeout=30
+            )
+            self.assertEqual(execution.returncode, 0, execution.stdout + execution.stderr)
+            self.assertIn("MakeCode-Modell geprüft:", execution.stdout)
+
+    def test_bridge_with_missing_upper_row_and_shifted_origin(self):
+        self.execute_fixture(
+            {"lu": ((10, 12, 20), "minecraft:stone"),
+             "mu": ((10, 12, 26), "minecraft:glass"),
+             "ru": ((10, 12, 32), "minecraft:barrier")},
+            (100, 30, -40),
+            {"lu": ((100, 30, -40), "minecraft:stone"),
+             "mu": ((100, 30, -34), "minecraft:glass"),
+             "ru": ((100, 30, -28), "minecraft:barrier")},
+        )
+
+    def test_missing_lu_and_shift_on_all_axes(self):
+        self.execute_fixture(
+            {"om": ((5, 12, -20), "minecraft:stone"),
+             "ur": ((3, 14, -15), "minecraft:barrier")},
+            (-10, 70, 40),
+            {"mo": ((-10, 70, 40), "minecraft:stone"),
+             "ru": ((-12, 72, 45), "minecraft:barrier")},
+        )
+
+    def test_single_file_at_original_coordinates(self):
+        self.execute_fixture(
+            {"lo": ((8, 15, -20), "minecraft:glass")},
+            None,
+            {"lo": ((8, 15, -20), "minecraft:glass")},
+        )
