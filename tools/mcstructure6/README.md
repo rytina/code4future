@@ -121,9 +121,3 @@ Den automatisierten Test kannst du ohne Minecraft und ohne eigene Weltdateien au
 ```powershell
 python -m unittest -v
 ```
-
-Für den Vergleich mit der früheren Vorlage `See-CodeBuilder.ts` haben wir die sechs Originaldateien des Sees erneut umgewandelt. Alle 4.575.552 Positionen und 3.242 Baubefehle blieben unverändert. Nur der Reparaturbefehl `see_barriere` enthält zwei zusätzliche Zeilen. Sie sperren weitere Bau- und Reparaturbefehle während der Reparatur und geben sie danach wieder frei.
-
-In Minecraft Education haben wir mit der früheren Version die sechs Abschnitte einzeln oder in Teilläufen gebaut und Wasser, Gras, Barriere, Seerosenblatt und Truhe stichprobenartig geprüft. Ein durchgehender Lauf mit `bauen_alle` und ein Spieltest der neuen Sperre stehen noch aus.
-
-Die Weltdateien sind nicht im Repository enthalten.
