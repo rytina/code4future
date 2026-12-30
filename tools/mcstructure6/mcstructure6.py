@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Sechs Bedrock-Exporte in ein Minecraft-Education-MakeCode-Projekt umwandeln.
+"""Ein bis sechs Bedrock-Exporte in ein Minecraft-Education-MakeCode-Projekt umwandeln.
 
 Python >= 3.10, keine Zusatzpakete. Beispiele:
     python mcstructure6.py structures see
     python mcstructure6.py structures mein_haus -o haus.ts --start 100 30 -40
 Ein einziger Satz wird automatisch erkannt. LO LU MU MO RO RU, alternativ
-OM OR UR für MO RO RU. Die gespeicherten Weltursprünge bestimmen den Abstand.
---start verschiebt den LU-Ursprung. Auch Luft wird gebaut, daher Backup nutzen.
+OM OR UR für MO RO RU. Fehlende Lagen werden übersprungen; die gespeicherten
+Weltursprünge bestimmen den Abstand. --start verschiebt den LU-Ursprung oder,
+wenn LU fehlt, den ersten vorhandenen Teil in der Reihenfolge LO LU MU MO RO RU.
+Auch gespeicherte Luft wird gebaut, daher Backup nutzen.
 Keine Entities, Inventare oder Block-Entity-Daten. Zweite Schicht nur mit
 --nur-hauptschicht ignorieren. Unbekannte Materialien werden per fill mit
 Blocknamen und Zuständen ausgegeben. Im Zielspiel auf Unterstützung prüfen.
@@ -339,10 +341,7 @@ def discover(folder,name):
     if len(sets)!=1:
         raise ValueError("Genau einen Strukturnamen angeben. Gefunden: "+", ".join(sets))
     name,files = next(iter(sets.items()))
-    missing = [k for k in PARTS if k not in files]
-    if missing:
-        raise ValueError("Fehlende Lagen: "+", ".join(missing))
-    return name,files
+    return name, files
 
 
 NATIVE_TS = '''// Materialnummern 0 bis 24 entsprechen der ursprünglichen Palette.
@@ -404,106 +403,28 @@ RUN_TS = '''function baueAbschnitt(name: string, daten: number[][]) {
     player.say(name + ": Fertig (" + gesendet + " gesendet, Ergebnis prüfen)")
 }
 
-function baue_lo() {
-    baueAbschnitt("@NAME@_lo", DATEN_LO)
+'''
+
+PART_TS = '''function baue_@PART@() {
+    baueAbschnitt("@NAME@_@PART@", DATEN_@PART_UPPER@)
 }
 
-player.onChat("bauen_lo", function () {
+player.onChat("bauen_@PART@", function () {
     if (aktiv) {
         player.say("Es läuft bereits ein Bauvorgang!")
         return
     }
     aktiv = true
-    baue_lo()
+    baue_@PART@()
     aktiv = false
 })
 
-function baue_lu() {
-    baueAbschnitt("@NAME@_lu", DATEN_LU)
-}
+'''
 
-player.onChat("bauen_lu", function () {
-    if (aktiv) {
-        player.say("Es läuft bereits ein Bauvorgang!")
-        return
-    }
-    aktiv = true
-    baue_lu()
-    aktiv = false
-})
-
-function baue_mu() {
-    baueAbschnitt("@NAME@_mu", DATEN_MU)
-}
-
-player.onChat("bauen_mu", function () {
-    if (aktiv) {
-        player.say("Es läuft bereits ein Bauvorgang!")
-        return
-    }
-    aktiv = true
-    baue_mu()
-    aktiv = false
-})
-
-function baue_mo() {
-    baueAbschnitt("@NAME@_mo", DATEN_MO)
-}
-
-player.onChat("bauen_mo", function () {
-    if (aktiv) {
-        player.say("Es läuft bereits ein Bauvorgang!")
-        return
-    }
-    aktiv = true
-    baue_mo()
-    aktiv = false
-})
-
-function baue_ro() {
-    baueAbschnitt("@NAME@_ro", DATEN_RO)
-}
-
-player.onChat("bauen_ro", function () {
-    if (aktiv) {
-        player.say("Es läuft bereits ein Bauvorgang!")
-        return
-    }
-    aktiv = true
-    baue_ro()
-    aktiv = false
-})
-
-function baue_ru() {
-    baueAbschnitt("@NAME@_ru", DATEN_RU)
-}
-
-player.onChat("bauen_ru", function () {
-    if (aktiv) {
-        player.say("Es läuft bereits ein Bauvorgang!")
-        return
-    }
-    aktiv = true
-    baue_ru()
-    aktiv = false
-})
-
-// Übergeordnete Methode: ruft alle 6 Baumethoden nacheinander auf
+ALL_TS = '''// Übergeordnete Methode: @DESCRIPTION@
 function baue_alle() {
-    player.say("Starte Gesamtprojekt (6 Abschnitte)...")
-    baue_lo()
-    loops.pause(10)
-    baue_lu()
-    loops.pause(10)
-    baue_mu()
-    loops.pause(10)
-    baue_mo()
-    loops.pause(10)
-    baue_ro()
-    loops.pause(10)
-    baue_ru()
-    loops.pause(10)
-    player.say("Gesamtprojekt fertig: 6/6 Abschnitte gesendet - Ergebnis prüfen.")
+    player.say("Starte Gesamtprojekt (@LABEL@)...")
+@CALLS@    player.say("Gesamtprojekt fertig: @COUNT@/@COUNT@ @NOUN@ gesendet - Ergebnis prüfen.")
 }
 
 player.onChat("bauen_alle", function () {
@@ -535,11 +456,13 @@ def crlf(s):
 
 
 def render(name,parts,origin,start,top,extras):
-    names = ", ".join(name+"_"+k for k in PARTS)
-    out = crlf(f"""// Generiert aus den 6 .mcstructure-Dateien: {names}
+    names = ", ".join(name+"_"+k for k in parts)
+    reference = "lu" if "lu" in parts else next(iter(parts))
+    source_label = f"den {len(parts)} .mcstructure-Dateien" if len(parts) != 1 else "der .mcstructure-Datei"
+    out = crlf(f"""// Generiert aus {source_label}: {names}
 // Originalblockdaten, ohne Entities und Block-Entity-NBT (z.B. Truheninhalte/Strukturblock-Metadaten).
 // Achtung: baut auch die gespeicherten Luftbereiche bis Y={top} nach. Nur in einer gesicherten Welt testen.
-// Relativer Bezugspunkt: ursprünglicher Ursprung von {name}_lu {origin}.
+// Relativer Bezugspunkt: ursprünglicher Ursprung von {name}_{reference} {origin}.
 // Jede Zeile: x1, y1, z1, x2, y2, z2, Materialnummer.
 """)
     out += """// Spalte 8: Bauphase. Nur voneinander unabhängige Füllungen laufen gleichzeitig.
@@ -571,7 +494,17 @@ let aktiv = false
         return
     }
     blocks.fill(''')
-    out += native + crlf(RUN_TS.replace("@NAME@",name))
+    count = str(len(parts))
+    noun = "Abschnitt" if len(parts) == 1 else "Abschnitte"
+    description = ("ruft die einzige Baumethode auf" if len(parts) == 1
+                   else f"ruft alle {count} Baumethoden nacheinander auf")
+    calls = "".join(f"    baue_{k}()\n    loops.pause(10)\n" for k in parts)
+    part_commands = "".join(PART_TS.replace("@PART@",k).replace("@PART_UPPER@",k.upper())
+                            for k in parts)
+    all_commands = (ALL_TS.replace("@COUNT@",count).replace("@CALLS@",calls)
+                    .replace("@LABEL@", count+" "+noun).replace("@NOUN@",noun)
+                    .replace("@DESCRIPTION@",description))
+    out += native + crlf((RUN_TS + part_commands + all_commands).replace("@NAME@",name))
     locations = [k for k,rows in parts.items() if any(r[6]==16 for r in rows)]
     if locations:
         loop = BARRIER_TS[BARRIER_TS.index("    for "):BARRIER_TS.index("    player.say")]
@@ -591,12 +524,20 @@ def convert(args):
     if dest.exists() and not args.force:
         raise ValueError(f"{dest} existiert bereits. Andere Ausgabe wählen oder --force verwenden.")
     extras,inputs,parts = {},{},{}
+    missing = [k.upper() for k in PARTS if k not in files]
+    if missing:
+        print("Übersprungene Lagen: "+", ".join(missing))
     for k in PARTS:
+        if k not in files:
+            continue
         try:
             inputs[k] = read_part(files[k],extras,args.nur_hauptschicht)
         except (ValueError,TypeError,KeyError,IndexError,struct.error) as exc:
             raise ValueError(f"{files[k]}: {exc}") from exc
-    origin = inputs["lu"][1]
+    reference = "lu" if "lu" in inputs else next(iter(inputs))
+    origin = inputs[reference][1]
+    if reference != "lu":
+        print(f"LU fehlt; Bezugspunkt ist {reference.upper()} bei {origin}.")
     start = tuple(args.start or origin)
     top = max(o[1]+d[1]-1 for d,o,_ in inputs.values())+start[1]-origin[1]
     total = 0
@@ -625,7 +566,7 @@ if __name__ == "__main__":
     cli.add_argument("ordner",type=Path,nargs="?",default=Path.cwd())
     cli.add_argument("name",nargs="?",help="gemeinsamer Dateiname ohne Lage und Endung")
     cli.add_argument("-o","--output",type=Path,help="Zielpfad .ts")
-    cli.add_argument("--start",type=int,nargs=3,metavar=("X","Y","Z"),help="neuer LU-Ursprung")
+    cli.add_argument("--start",type=int,nargs=3,metavar=("X","Y","Z"),help="neuer Ursprung des Bezugspunkts (LU oder erster vorhandener Teil)")
     cli.add_argument("--force",action="store_true",help="vorhandene Zieldatei überschreiben")
     cli.add_argument("--nur-hauptschicht",action="store_true",help="zweite Blockschicht bewusst verwerfen")
     try:
