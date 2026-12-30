@@ -1,6 +1,7 @@
 """Tests mit kleinen, künstlich erzeugten Bedrock-Dateien."""
 
 import json
+from itertools import combinations
 from pathlib import Path
 import struct
 import subprocess
@@ -8,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from mcstructure6 import water_phase
+from mcstructure6 import PARTS, render, water_phase
 
 
 def integer(value):
@@ -106,9 +107,102 @@ class ConverterTest(unittest.TestCase):
         ]
         self.assertEqual([water_phase(r, 3, index) for r in rows], [3, 3, 3, 4, 5, 3])
 
-    def test_missing_part(self):
-        self.ur.unlink()
-        self.assertIn("Fehlende Lagen", self.convert().stderr)
+    def keep_parts(self, *parts):
+        for path in self.folder.glob("*.mcstructure"):
+            if path.stem.rsplit("_", 1)[-1] not in parts:
+                path.unlink()
+
+    def test_partial_bridge(self):
+        self.keep_parts("LU", "MU", "UR")
+        result = self.convert("--start", "100", "30", "-40")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Übersprungene Lagen: LO, MO, RO", result.stdout)
+        code = self.output.read_text(encoding="utf-8")
+        self.assertIn("let startX = 100", code)
+        self.assertIn("let startY = 30", code)
+        self.assertIn("let startZ = -40", code)
+        self.assertIn("Gesamtprojekt fertig: 3/3", code)
+        master = code.split("function baue_alle() {", 1)[1].split('player.onChat("bauen_alle"', 1)[0]
+        self.assertLess(master.index("baue_lu()"), master.index("baue_mu()"))
+        self.assertLess(master.index("baue_mu()"), master.index("baue_ru()"))
+        for part, x in (("lu", 0), ("mu", 1), ("ru", 4)):
+            self.assertIn(f'player.onChat("bauen_{part}"', code)
+            section = code.split(f"const DATEN_{part.upper()}: number[][] = ")[1]
+            rows = json.loads(section.split("\n\n")[0])
+            self.assertEqual([r[:7] for r in rows],
+                             [[x, 0, 3, x, 0, 3, 3], [x, 0, 0, x, 0, 1, 25]])
+        for part in ("lo", "mo", "ro"):
+            self.assertNotIn(f"DATEN_{part.upper()}", code)
+            self.assertNotIn(f'player.onChat("bauen_{part}"', code)
+            self.assertNotIn(f"baue_{part}()", code)
+
+    def test_without_lu_uses_first_present_origin(self):
+        self.keep_parts("OM", "UR")
+        self.ur.write_bytes(structure(5, material="minecraft:barrier"))
+        result = self.convert("--start", "20", "40", "60")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("LU fehlt; Bezugspunkt ist MO bei (3, 12, -20)", result.stdout)
+        code = self.output.read_text(encoding="utf-8")
+        self.assertIn("Ursprung von mein_haus_mo (3, 12, -20)", code)
+        self.assertIn("let startX = 20", code)
+        self.assertIn("let startY = 40", code)
+        self.assertIn("let startZ = 60", code)
+        self.assertIn("Gesamtprojekt fertig: 2/2", code)
+        for part, x in (("MO", 0), ("RU", 2)):
+            rows = json.loads(code.split(f"const DATEN_{part}: number[][] = ")[1].split("\n\n")[0])
+            self.assertTrue(all(row[0] == x and row[3] == x for row in rows))
+        repair = code.split('player.onChat("mein_haus_barriere"')[1]
+        self.assertIn("for (let r of DATEN_RU)", repair)
+        self.assertNotIn("DATEN_MO", repair)
+        self.assertNotIn("DATEN_LU", code)
+
+    def test_single_part_auto_discovery(self):
+        self.keep_parts("OR")
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", str(Path(__file__).with_name("mcstructure6.py").resolve()),
+             ".", "-o", "haus.ts"], cwd=self.folder, capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        code = self.output.read_text(encoding="utf-8")
+        self.assertIn("let startX = 4", code)
+        self.assertIn("let startY = 12", code)
+        self.assertIn("let startZ = -20", code)
+        self.assertIn("Starte Gesamtprojekt (1 Abschnitt)", code)
+        self.assertIn("Gesamtprojekt fertig: 1/1", code)
+        self.assertIn('player.onChat("bauen_ro"', code)
+        self.assertEqual(code.count("const DATEN_"), 1)
+
+    def test_all_nonempty_subsets_generate_only_present_commands(self):
+        for size in range(1, len(PARTS) + 1):
+            for subset in combinations(PARTS, size):
+                with self.subTest(subset=subset):
+                    # Jede Teilmenge auch mit Barrieren prüfen.
+                    parts = {k: [[0, 0, 0, 0, 0, 0, 16, 0]] for k in subset}
+                    code = render("bridge", parts, (1, 2, 3), (4, 5, 6), 5, {}).decode("utf-8")
+                    for k in PARTS:
+                        self.assertEqual(f"DATEN_{k.upper()}" in code, k in subset)
+                        self.assertEqual(f"baue_{k}()" in code, k in subset)
+                        self.assertEqual(f'player.onChat("bauen_{k}"' in code, k in subset)
+                    self.assertIn(f"Gesamtprojekt fertig: {size}/{size}", code)
+                    self.assertNotIn("@PART", code)
+                    self.assertNotIn("@CALLS@", code)
+
+    def test_no_parts(self):
+        self.keep_parts()
+        result = self.convert()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Genau einen Strukturnamen", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_duplicate_alias(self):
+        self.keep_parts("OM")
+        (self.folder / "mein_haus_MO.mcstructure").write_bytes(structure(3))
+        self.assertIn("Doppelte Lage", self.convert().stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_corrupt_present_file_is_not_skipped(self):
+        self.keep_parts("LU", "MU")
+        (self.folder / "mein_haus_MU.mcstructure").write_bytes(b"broken")
+        self.assertIn("mein_haus_MU.mcstructure", self.convert().stderr)
         self.assertFalse(self.output.exists())
 
     def test_overlap(self):
