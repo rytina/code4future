@@ -4,7 +4,6 @@
 Python >= 3.10, keine Zusatzpakete. Beispiele:
     python mcstructure6.py structures see
     python mcstructure6.py structures mein_haus -o haus.ts --start 100 30 -40
-    python mcstructure6.py structures see --vergleich See-CodeBuilder.ts
 Ein einziger Satz wird automatisch erkannt. LO LU MU MO RO RU, alternativ
 OM OR UR für MO RO RU. Die gespeicherten Weltursprünge bestimmen den Abstand.
 --start verschiebt den LU-Ursprung. Auch Luft wird gebaut, daher Backup nutzen.
@@ -589,8 +588,6 @@ def convert(args):
     dest = args.output or Path(name+"-CodeBuilder.ts")
     if dest.suffix.lower()!=".ts":
         raise ValueError("Ausgabe muss auf .ts enden")
-    if args.vergleich and args.vergleich.resolve()==dest.resolve():
-        raise ValueError("Eine andere Ausgabedatei als die Referenz wählen (-o)")
     if dest.exists() and not args.force:
         raise ValueError(f"{dest} existiert bereits. Andere Ausgabe wählen oder --force verwenden.")
     extras,inputs,parts = {},{},{}
@@ -617,12 +614,6 @@ def convert(args):
         print(f"Hinweis: {len(extras)} weitere Materialien über fill. Im Spiel prüfen.")
         if any(states for _,states in extras):
             print("WARNUNG: Blockzustände im Textbefehl können in Code Builder Syntaxfehler auslösen.")
-    if args.vergleich:
-        ref = args.vergleich.read_bytes()
-        if data != ref:
-            pos = next((i for i,(a,b) in enumerate(zip(data,ref)) if a!=b),min(len(data),len(ref)))
-            raise ValueError(f"Abweichung zur Referenz ab Byte {pos}. Keine Datei geschrieben.")
-        print("Vergleich bestanden: byteidentisch.")
     with dest.open("wb" if args.force else "xb") as f:
         f.write(data)
     print(f"{dest.resolve()} | {sum(map(len,parts.values()))} Befehle | {total} Positionen")
@@ -635,7 +626,6 @@ if __name__ == "__main__":
     cli.add_argument("name",nargs="?",help="gemeinsamer Dateiname ohne Lage und Endung")
     cli.add_argument("-o","--output",type=Path,help="Zielpfad .ts")
     cli.add_argument("--start",type=int,nargs=3,metavar=("X","Y","Z"),help="neuer LU-Ursprung")
-    cli.add_argument("--vergleich",type=Path,help="Ausgabe byteweise gegen Referenz prüfen")
     cli.add_argument("--force",action="store_true",help="vorhandene Zieldatei überschreiben")
     cli.add_argument("--nur-hauptschicht",action="store_true",help="zweite Blockschicht bewusst verwerfen")
     try:
