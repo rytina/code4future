@@ -60,7 +60,7 @@ Die Teile dürfen verschieden groß sein. Addiere für den nächsten Versatz die
 
 ### Beispiel: eine lange Brücke
 
-Belegt die Brücke nur die untere Reihe, exportierst du lediglich `bridge_lu.mcstructure`, `bridge_mu.mcstructure` und `bridge_ru.mcstructure`. LO, MO und RO werden nicht benötigt. Der Konverter überspringt diese nicht vorhandenen Lagen; in ihnen werden keine Blöcke gesetzt oder gelöscht. Die Positionen der vorhandenen Teile bleiben relativ zueinander erhalten.
+Belegt die Brücke nur die untere Reihe, exportierst du lediglich `bridge_lu.mcstructure`, `bridge_mu.mcstructure` und `bridge_ru.mcstructure`. LO, MO und RO werden nicht benötigt. Der Konverter überspringt diese nicht vorhandenen Lagen; er sendet für sie keine Befehle zum Setzen oder Löschen von Blöcken. Die Positionen der vorhandenen Teile bleiben relativ zueinander erhalten.
 
 **Wichtig für den späteren Bau** ist die erste ausgewählte Ecke von LU. Sie liegt im Burgbeispiel bei `100, 64, 200`. Genau diese Ecke verschiebst du mit `--start`. Der Strukturblock bei `99, 64, 200` bleibt in der Ausgangswelt. Fehlt LU, verwendet der Konverter die erste vorhandene Lage in der festen Reihenfolge LO, LU, MU, MO, RO, RU und meldet den gewählten Bezugspunkt.
 
@@ -126,10 +126,30 @@ Tiere, andere Entities und Zusatzdaten wie Truheninhalte oder Schildtexte werden
 
 ## Tests und Grenzen
 
-Der Konverter spielt die Füllbefehle vor dem Schreiben lokal nach und vergleicht jede Position mit den Eingabedaten. Die Prüfung umfasst weder die Spielphysik noch die Ausführung in Minecraft.
+Der Konverter spielt die Füllbefehle vor dem Schreiben lokal nach und vergleicht jede Position mit den Eingabedaten. Die Prüfung umfasst weder die Spielphysik noch die Ausführung in Minecraft. Gespeicherte Luft überschreibt Blöcke innerhalb exportierter Bereiche. Für ausgelassene Bereiche werden keine direkten Schreibbefehle erzeugt; Wasserfluss, Schwerkraft und andere Spielphysik können angrenzende Bereiche trotzdem verändern.
 
 Den automatisierten Test kannst du ohne Minecraft und ohne eigene Weltdateien aus diesem Ordner starten.
 
 ```powershell
 python -m unittest -v
 ```
+
+
+### Automatisierter Test der generierten Chatbefehle
+
+Mit Node.js 24 zusätzlich zu Python führt `python -m unittest -v` die erzeugten TypeScript-Skripte in einem kleinen MakeCode-Weltmodell aus. Ohne eine geeignete Node.js-Version werden diese Modelltests ausdrücklich als übersprungen gemeldet. Die eigentliche Konvertierung benötigt weiterhin nur Python.
+
+Das Modell füllt die Zielumgebung mit Kontrollblöcken und prüft jeden Schreibzugriff von `blocks.fill`, den Text-Füllbefehlen und `setblock`. Es prüft Einzelbau, Gesamtbau, Wiederholung, Barriere-Reparatur, explizite Luft gegenüber nicht exportierten Blöcken bzw. Struktur-Lücken sowie verschobene Koordinaten (auch ohne LU). Minecraft-Physik, echte Hintergrundaufgaben und Serverantworten werden nicht simuliert.
+
+### Spieltest auf einem Dedicated Server (noch offen)
+
+Führe den folgenden Test ausschließlich in einer gesicherten, separaten Testwelt durch:
+
+1. Exportiere drei kleine Teilbereiche einer Testbrücke als `bridge_lu.mcstructure`, `bridge_mu.mcstructure`, `bridge_ru.mcstructure`. Lass LO, MO und RO weg. Lege in den vorhandenen Teilen normale Blöcke, gespeicherte Luft und optional einzelne Barrieren an.
+2. Erzeuge das Skript mit `python mcstructure6.py .\structures bridge --start 100 30 -40`. Wähle eine freie, geladene Zielstelle; falls du andere Zielkoordinaten brauchst, passe den Startpunkt an.
+3. Setze vorher deutlich erkennbare Kontrollblöcke in den ausgelassenen Bereichen, in vorhandenen Teilen (auch an Stellen mit gespeicherter Luft) und außerhalb des Bauplatzes. Dokumentiere ihre Koordinaten. Vermeide bei diesem Kontrolltest fließendes Wasser und fallende Blöcke.
+4. Lade den Code in MakeCode und führe zuerst `bauen_mu` aus. Warte auf die Fertigmeldung und prüfe: Nur MU enthält die erwarteten Änderungen; gespeicherte Luft ersetzt Kontrollblöcke innerhalb MU, LU/RU und die ausgelassenen Bereiche bleiben unverändert.
+5. Führe `bauen_alle` aus. Nach der Fertigmeldung (3/3) und nach vollständiger Verarbeitung der Befehle im Spiel müssen LU, MU und RU am verschobenen Zielort liegen; alle Kontrollblöcke außerhalb dieser Bereiche bleiben unverändert. Kontrolliere die ursprünglichen Abstände. Falls Barrieren enthalten sind, teste den Reparaturbefehl nach gezielter Entfernung einzelner Barrieren in der Testwelt.
+6. Wiederhole mit nur MO und RU und einem neuen `--start`. Prüfe, dass der Konverter MO als Bezugspunkt meldet und RU im ursprünglichen relativen Abstand baut.
+
+Erst nach diesen Prüfungen in Minecraft kann der reale Server-Spieltest als bestanden gelten.
