@@ -13,7 +13,7 @@ const translations = {
     text: [
       'إلى المحتوى', 'عوالم التعلّم', 'المشروع', 'شارك مجانًا',
       'ورشة برمجة مفتوحة · من 10 إلى 16 عامًا', 'نتعلّم معًا. نبدع ونصنع. نتجاوز ما ظننا أننا قادرون عليه.',
-      'في code4future في شتوتغارت، يكتشف الأطفال واليافعون عالم البرمجة بطريقة ممتعة. في مجتمع مفتوح، ينفّذون أفكارهم، ويساعدون بعضهم بعضًا، ويكتشفون ما يمكنهم إنجازه بأنفسهم. مجانًا. لا حاجة إلى خبرة سابقة.',
+      'في code4future في شتوتغارت، يكتشف الأطفال واليافعون عالم البرمجة بطريقة ممتعة. في مجتمع مفتوح، يساعدون بعضهم بعضًا ويكتشفون كيف تتحوّل أفكارهم الخاصة إلى مبانٍ وألعاب وبرامج يمكنهم تجربتها معًا. مجانًا. لا حاجة إلى خبرة سابقة.',
       'اكتشف عوالم التعلّم', 'كيف تشارك', '// المبدأ التربوي', 'فكّر قبل أن تجيب. افهم قبل أن تنسخ.',
       'لا نطلب منكم النسخ بلا تفكير. تحلّون الألغاز، وتجرّبون أفكاركم معًا، وتفهمون كيف تعمل الحلقات والشروط والمتغيّرات.',
       'مجاني ومفتوح', 'الفئة العمرية', '// طريقنا في التعلّم', 'عوالم التعلّم والمهام', 'من أولى كتل البرمجة إلى مشروعك الخاص.',
@@ -53,7 +53,7 @@ const translations = {
     text: [
       'Aller au contenu', 'Mondes d’apprentissage', 'Le projet', 'Participer gratuitement',
       'Atelier de programmation ouvert · 10–16 ans', 'Apprendre ensemble. Créer librement. Se dépasser.',
-      'Chez code4future à Stuttgart, les enfants et les jeunes découvrent la programmation en s’amusant. Dans une communauté ouverte, ils réalisent leurs idées, s’entraident et découvrent ce qu’ils sont capables de créer. Gratuit. Sans expérience préalable.',
+      'Chez code4future à Stuttgart, les enfants et les jeunes découvrent la programmation en s’amusant. Dans une communauté ouverte, ils s’entraident et voient leurs propres idées prendre la forme de constructions, de jeux et de programmes qu’ils peuvent essayer ensemble. Gratuit. Sans expérience préalable.',
       'Découvrir les mondes d’apprentissage', 'Comment participer', '// Notre principe pédagogique', 'Réfléchir avant de répondre. Comprendre avant de copier.',
       'Ici, on ne recopie pas sans réfléchir. Tu résous des énigmes, tu testes tes idées en équipe et tu comprends comment fonctionnent les boucles, les conditions et les variables.',
       'Gratuit et ouvert', 'Tranche d’âge', '// Notre parcours d’apprentissage', 'Nos mondes d’apprentissage et nos défis', 'Des premiers blocs de programmation à ton propre projet.',
@@ -93,7 +93,7 @@ const translations = {
     text: [
       'Ir para o conteúdo', 'Mundos de aprendizagem', 'O projeto', 'Participar gratuitamente',
       'Oficina aberta de programação · 10–16 anos', 'Aprender juntos. Criar livremente. Superar desafios.',
-      'Na code4future em Estugarda, crianças e jovens descobrem o mundo da programação de forma lúdica. Numa comunidade aberta, concretizam as suas ideias, ajudam-se e descobrem o que são capazes de criar. Gratuito. Sem experiência prévia.',
+      'Na code4future em Estugarda, crianças e jovens descobrem o mundo da programação de forma lúdica. Numa comunidade aberta, ajudam-se uns aos outros e descobrem como as suas próprias ideias dão origem a construções, jogos e programas que podem experimentar em conjunto. Gratuito. Sem experiência prévia.',
       'Descobrir mundos de aprendizagem', 'Como participar', '// O nosso princípio pedagógico', 'Pensar antes de responder. Compreender antes de copiar.',
       'Aqui não copiamos sem pensar. Resolves desafios, experimentas as tuas ideias em equipa e percebes como funcionam os ciclos, as condições e as variáveis.',
       'Gratuito e aberto', 'Faixa etária', '// O nosso caminho de aprendizagem', 'Os nossos mundos de aprendizagem e desafios', 'Dos primeiros blocos de programação ao teu próprio projeto.',
@@ -133,7 +133,7 @@ const translations = {
     text: [
       'Ir al contenido', 'Mundos de aprendizaje', 'El proyecto', 'Participar gratis',
       'Taller abierto de programación · 10–16 años', 'Aprender juntos. Crear con imaginación. Superar retos.',
-      'En code4future en Stuttgart, los niños y jóvenes descubren el mundo de la programación jugando. En una comunidad abierta, llevan a cabo sus propias ideas, se ayudan y descubren lo que pueden crear por sí mismos. Gratis. Sin experiencia previa.',
+      'En code4future en Stuttgart, los niños y jóvenes descubren el mundo de la programación jugando. En una comunidad abierta, se ayudan unos a otros y descubren cómo sus propias ideas se convierten en construcciones, juegos y programas que pueden probar juntos. Gratis. Sin experiencia previa.',
       'Descubrir mundos de aprendizaje', 'Cómo participar', '// Nuestro principio educativo', 'Pensar antes de responder. Entender antes de copiar.',
       'Aquí no copiamos sin pensar. Resuelves acertijos, pruebas tus ideas en equipo y entiendes cómo funcionan los bucles, las condiciones y las variables.',
       'Gratis y abierto', 'Grupo de edad', '// Nuestro camino de aprendizaje', 'Nuestros mundos de aprendizaje y retos', 'Desde los primeros bloques de programación hasta tu propio proyecto.',
@@ -173,7 +173,7 @@ const translations = {
     text: [
       'İçeriğe geç', 'Öğrenme dünyaları', 'Proje', 'Ücretsiz katıl',
       'Açık programlama atölyesi · 10–16 yaş', 'Birlikte öğren. Yaratıcı ol. Başardıklarını gör.',
-      'Stuttgart’taki code4future’da çocuklar ve gençler programlama dünyasını oyunla keşfediyor. Açık bir toplulukta kendi fikirlerini hayata geçiriyor, birbirlerine yardım ediyor ve neler yapabileceklerini görüyorlar. Ücretsiz. Önceden deneyim gerekmez.',
+      'Stuttgart’taki code4future’da çocuklar ve gençler programlama dünyasını oyunla keşfediyor. Açık bir toplulukta birbirlerine yardım ediyor, kendi fikirlerinin birlikte deneyebilecekleri yapılara, oyunlara ve programlara nasıl dönüştüğünü görüyorlar. Ücretsiz. Önceden deneyim gerekmez.',
       'Öğrenme dünyalarını keşfet', 'Nasıl katılabilirsin?', '// Eğitim ilkemiz', 'Cevaplamadan önce düşün. Kopyalamadan önce anla.',
       'Burada düşünmeden kopyalama yapmayız. Bulmacaları çözersin, fikirlerini ekibinle denersin ve döngülerin, koşulların ve değişkenlerin nasıl çalıştığını anlarsın.',
       'Ücretsiz ve açık', 'Yaş grubu', '// Öğrenme yolumuz', 'Öğrenme dünyalarımız ve görevlerimiz', 'İlk programlama bloklarından kendi projene kadar.',
@@ -213,7 +213,7 @@ const translations = {
     text: [
       'Skip to content', 'Learning worlds', 'The project', 'Join for free',
       'Open coding workshop · ages 10–16', 'Learn together. Create freely. Discover what you can do.',
-      'At code4future in Stuttgart, children and teenagers discover the world of coding through play. In an open community, they bring their own ideas to life, help one another and discover what they can create. Free of charge. No prior experience needed.',
+      'At code4future in Stuttgart, children and teenagers discover the world of coding through play. In an open community, they help one another and see how their own ideas turn into builds, games and programs they can try out together. Free of charge. No prior experience needed.',
       'Explore learning worlds', 'How to join',
       '// Our approach to learning', 'Think before answering. Understand before copying.',
       'We do not just copy things down. You solve puzzles, try out your ideas as a team and learn how loops, conditions and variables work.',
